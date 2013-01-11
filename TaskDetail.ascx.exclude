@@ -1,0 +1,23 @@
+<%@ Control Language="c#" Inherits="BenefitTechnologyResources.GeneralTaskList.TaskDetail" CodeFile="TaskDetail.ascx.cs" %>
+<table width="100%">
+	<tr>
+		<td width="100%">
+			<big><b>
+					<asp:label id="lblSubject" Runat="server" Text='<%# Subject( BindingContainer ) %>'/></b>
+				<span class="assignedTo"><asp:Label id="lblAssignedTo" Runat="server" Text='<%# AssignedTo( BindingContainer ) %>'/></span>
+			</big>
+			<br/>
+			<font color="darkgray">Last Modified:
+				<asp:label ID="lblLastModifiedOn" Runat="server" Text='<%# TodayDate( DataBinder.Eval( BindingContainer, "DataItem.LastModifiedDate" ) ) %>'/>&nbsp;by
+				<asp:label ID="lblLastModifiedBy" Runat="server" Text='<%# DataBinder.Eval( BindingContainer, "DataItem.LastModifiedBy" ) %>' /><!--&nbsp; Created:-->
+				<asp:label ID="lblCreatedOn" Runat="server" Visible="False" Text='<%# TodayDate( DataBinder.Eval( BindingContainer, "DataItem.CreatedDate" ) ) %>' />&nbsp; Status: </font>
+			<font color="red">
+				<asp:label ID="lblStatus" Runat="server" Text='<%# DataBinder.Eval( BindingContainer, "DataItem.Status" ) %>'></asp:label></font>
+		</td>
+		<td nowrap>
+			<asp:image ID="imgCategoryIcon" Runat="server" ImageUrl='<%# DataBinder.Eval( BindingContainer, "DataItem.IconUrl" ) %>' />
+		</td>
+	</tr>
+	<tr>
+		<td><asp:Label ID="lblDescription" Runat="server" Text='<%# Body( BindingContainer ) %>' Visible="<%# ShowDetail( BindingContainer ) %>" /></td></tr>
+</table>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="specSheetBody" xml:space="preserve">
+    <value>Flow for File Management tasks when editing or adding attached files
+----------------------------------------------------------------------------------
+A File Management task is a pseudo 'source control' task where you have to have 'check out' the task/file(s) before editing them.  Only one person should be editing the task at a time to avoid edit conflicts between users.  Therefore the following steps should be followed when editing/updating this task:
+
+1) Make sure that it is currently assigned to 'Checked In' and the status is 'Open'.  If that is the case, then no one has ownership and you can proceed.  If that is not the case, then you need to wait until the current owner 'checks in' the file before continuing.
+
+2) 'Check Out' the task by clicking the 'Take' button.  Clicking this button simply assigns you as the 'Assigned To' and changes the status to 'In Progress'.  These two changes can be made manually on the task when in 'Edit Mode' if you prefer.
+
+3) If you are working on an editable document (i.e. a Specification Sheet) make sure to download latest file from Task Manager first before editing to ensure you have the most recent copy on your machine.
+
+4) Add appropriate notes/documentation to the file's 'history log' if applicable (i.e. all Specification Sheets have a history log on the Plan Info tab).
+
+5) Update the file's internal version number if applicable (i.e. all Specification Sheets have a version number on the Plan Info tab).
+
+    *** DO NOT RENAME THE FILE ***
+
+6) After making edits, you need to update and save the task.
+
+    a) Delete the appropriate file attachment on the task and attach the newly updated file.
+    
+    *** TASK MANAGER DOES NOT REPLACE FILES UPON UPLOAD SO YOU NEED TO DELETE EXISTING FILES BEFORE UPLOADING ***
+
+    b) Change the 'Assigned To' back to 'Checked In'.
+
+    c) Change the 'Status' back to 'Open'
+
+    d) Update the 'Title' of the task to indicate the version number of attached file if applicable (i.e. vX.x Spec Sheet)
+
+    *** DO NOT CHANGE ANY TEXT IN THE DESCRIPTION OF THE TASK ***
+
+7) Create a new task of type 'Feature' and request BTR to make appropriate changes.  For example, if the File Management task contains Specification Sheet with a version of 3.2, the title of the new task would be 'Please Implement Spec Sheet v3.2'.  You can then specify any additional information in the new task's detail (this could be as simple as copying over the appropriate history log changes from step #4).
+
+----------------------------------------------------------------------------------
+
+Notes about File Management tasks
+
+1) Do not change the text in the Detail of the task.  This is autogenerated by Task Manager.
+
+2) Only use this type of task to store files that updated by the Client and are to be periodically updated/replaced and are needed to implement features of the project.
+
+3) For tasks that will have a Specification Sheet attached, it is best practice to *only* have that file attached and no others and change the title of the task to 'vX.x Spec Sheet' where the title is updated with each update to the spec sheet and its version.
+
+4) For tasks that will have RBL DocGen documents attached, it is best practice to attach each file individually with a task title of 'Document Templates'.  When one or more documents need to be updated/replaced, the newly created task should list which documents to update.
+
+    *** NOTE: The name of documents must matched with values in column &quot;file&quot; in the &quot;download-package&quot; table RBL result tab in CalcEngine. ***
+
+5) When attaching files, it is best to remove version numbers or revision dates from the file name, so that when the reference to the file is made on a web site, it can be a generic/constant name instead of continually updating both the document name along with the referencing code each year and/or update.
+
+6) When updates are made to a File Management task, no email notifications are ever sent.  That is why it is imperative to create a *new* task instructing someone to take action on the updated files.
+
+----------------------------------------------------------------------------------</value>
+  </data>
+</root>

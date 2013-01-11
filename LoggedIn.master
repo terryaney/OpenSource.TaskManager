@@ -1,0 +1,83 @@
+<%@ Master Language="C#" AutoEventWireup="True" Inherits="BenefitTechnologyResources.GeneralTaskList.LoggedIn"
+    MasterPageFile="~/MasterPage.master" Codebehind="LoggedIn.master.cs" %>
+<%@ MasterType VirtualPath="~/MasterPage.master" %>
+<%@ Reference Control="~/Notifications.ascx" %>
+<%@ Reference Control="~/PendingNotifications.ascx" %>
+<%@ Register TagPrefix="uc1" TagName="Notifications" Src="Notifications.ascx" %>
+<%@ Register TagPrefix="uc1" TagName="PendingNotifications" Src="PendingNotifications.ascx" %>
+<asp:Content ID="actionsContent" ContentPlaceHolderID="left" runat="server">
+    <asp:ContentPlaceHolder ID="actions" runat="Server">
+    </asp:ContentPlaceHolder>
+    <asp:Menu ID="menu" runat="server" CssClass="menu" StaticDisplayLevels="2" SkipLinkText="">
+        <Items>
+            <asp:MenuItem Text="Actions" Selectable="false" Value="actions">
+                <asp:MenuItem Text="Create a new task" NavigateUrl="~/Task.aspx" ImageUrl="~/Images/task.gif"
+                 Value="createTask" />
+                <asp:MenuItem Text="Edit preferences" NavigateUrl="~/Preferences.aspx" ImageUrl="~/images/preferences.gif" />
+            </asp:MenuItem>
+            <asp:MenuItem Text="Tasks" Selectable="false" Value="tasks">
+                <asp:MenuItem Text="My Tasks" NavigateUrl="~/MyTasks.aspx" ImageUrl="~/Images/task.gif" Value="myTasks" />
+                <asp:MenuItem Text="Detail" NavigateUrl="~/Default.aspx" ImageUrl="~/Images/task.gif" Value="detail" />
+                <asp:MenuItem Text="Summary" NavigateUrl="~/Summary.aspx" ImageUrl="~/images/task.gif" Value="summary" />
+                <asp:MenuItem Text="Report" NavigateUrl="~/AdminReport.aspx" ImageUrl="~/images/task.gif" Value="report" />
+            </asp:MenuItem>
+        </Items>
+        <LevelMenuItemStyles>
+            <asp:MenuItemStyle CssClass="menuGroup" />
+            <asp:MenuItemStyle CssClass="menuItem" />
+        </LevelMenuItemStyles>
+        <LevelSelectedStyles>
+            <asp:MenuItemStyle />
+            <asp:MenuItemStyle CssClass="selected" />
+        </LevelSelectedStyles>
+    </asp:Menu>
+    <asp:Menu ID="managerMenu" runat="server" CssClass="menu" StaticDisplayLevels="2" SkipLinkText="">
+        <Items>
+            <asp:MenuItem Text="Administration" Selectable="false" Value="admin">
+                <asp:MenuItem Text="Manage task lists" NavigateUrl="~/ManageTaskList.aspx" ImageUrl="~/images/task.gif" Value="manageTaskList" />
+<%--                <asp:MenuItem Text="Manage users" NavigateUrl="~/ManageUsers.aspx" ImageUrl="~/images/user16.gif"  />--%>
+            </asp:MenuItem>
+        </Items>
+        <LevelMenuItemStyles>
+            <asp:MenuItemStyle CssClass="menuGroup" />
+            <asp:MenuItemStyle CssClass="menuItem" />
+        </LevelMenuItemStyles>
+        <LevelSelectedStyles>
+            <asp:MenuItemStyle />
+            <asp:MenuItemStyle CssClass="selected" />
+        </LevelSelectedStyles>
+    </asp:Menu>
+    <asp:Menu ID="adminMenu" runat="server" CssClass="menu" StaticDisplayLevels="2" SkipLinkText="">
+        <Items>
+            <asp:MenuItem Text="Administration" Selectable="false" Value="admin">
+                <asp:MenuItem Text="Manage task lists" NavigateUrl="~/ManageTaskList.aspx" ImageUrl="~/images/task.gif" Value="manageTaskList" />
+                <asp:MenuItem Text="Manage users" NavigateUrl="~/ManageUsers.aspx" ImageUrl="~/images/user16.gif"  />
+                <asp:MenuItem Text="Manage application" NavigateUrl="~/ManageApplication.aspx" ImageUrl="~/images/security.gif" />
+                <asp:MenuItem Text="Manage sites" NavigateUrl="~/ManageSites.aspx" ImageUrl="~/images/security.gif" />
+				<%--              <asp:MenuItem Text="Reports" NavigateUrl="~/AdminReport.aspx" ImageUrl="~/images/task.gif" />--%>
+                <%--              <asp:TreeNode Text="Manage notification" NavigateUrl="~/ManageNotification.aspx" ImageUrl="~/images/email.gif" /> --%>
+            </asp:MenuItem>
+        </Items>
+        <LevelMenuItemStyles>
+            <asp:MenuItemStyle CssClass="menuGroup" />
+            <asp:MenuItemStyle CssClass="menuItem" />
+        </LevelMenuItemStyles>
+        <LevelSelectedStyles>
+            <asp:MenuItemStyle />
+            <asp:MenuItemStyle CssClass="selected" />
+        </LevelSelectedStyles>
+    </asp:Menu>
+    <hr />
+    <uc1:PendingNotifications ID="pending" runat="server" OnChanged="pending_Changed" />
+    <uc1:Notifications ID="notifications" runat="server" />
+    <br />
+    <hr />
+    <br />
+    <div><asp:LoginStatus ID="loginStatus" runat="server" /></div>
+    <br />
+    <div><a href="Monitor/publish.htm" target="_blank">Launch Task Monitor</a></div>
+</asp:Content>
+<asp:Content ID="mainContent" ContentPlaceHolderID="main" runat="server">
+    <asp:ContentPlaceHolder ID="main" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>

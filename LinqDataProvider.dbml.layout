@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 15.5" name="LinqDataProvider">
+  <DataContextMoniker Name="/LinqDataProviderDataContext" />
+  <nestedChildShapes>
+    <classShape Id="9b4b4adf-3ea2-4586-8687-1ae54acc7e8a" absoluteBounds="3.5, 4.625, 2, 3.6939111328125005">
+      <DataClassMoniker Name="/LinqDataProviderDataContext/TaskListItem" />
+      <nestedChildShapes>
+        <elementListCompartment Id="58cc7789-e749-4dda-b7a7-6f3d4a9ec93a" absoluteBounds="3.5150000005960464, 5.08500000089407, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="12f31151-90ce-483a-969b-dbe8e8795607" absoluteBounds="6.25, 5.625, 2, 1.9631982421875005">
+      <DataClassMoniker Name="/LinqDataProviderDataContext/TaskListTimeRecording" />
+      <nestedChildShapes>
+        <elementListCompartment Id="69cfa10d-af7e-48f7-a8b8-136e253f35e1" absoluteBounds="6.2650000005960464, 6.08500000089407, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.5 : 6.60659912109375); (6.25 : 6.60659912109375)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/LinqDataProviderDataContext/TaskListItem/TaskListItem_TaskListTimeRecording" />
+      <nodes>
+        <classShapeMoniker Id="9b4b4adf-3ea2-4586-8687-1ae54acc7e8a" />
+        <classShapeMoniker Id="12f31151-90ce-483a-969b-dbe8e8795607" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="0c85250e-1a76-44d6-a81a-8e19f94fdd54" absoluteBounds="3.5, 9.875, 2, 5.4246240234374987">
+      <DataClassMoniker Name="/LinqDataProviderDataContext/TaskListUser" />
+      <nestedChildShapes>
+        <elementListCompartment Id="82e84921-d4e2-46ff-bc05-e5d670975242" absoluteBounds="3.5150000005960464, 10.33500000089407, 1.9700000000000002, 4.8646240234375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.5 : 12.5873120117188); (7.25 : 12.5873120117188); (7.25 : 7.5881982421875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/LinqDataProviderDataContext/TaskListUser/TaskListUser_TaskListTimeRecording" />
+      <nodes>
+        <classShapeMoniker Id="0c85250e-1a76-44d6-a81a-8e19f94fdd54" />
+        <classShapeMoniker Id="12f31151-90ce-483a-969b-dbe8e8795607" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="167710e5-24b4-41b4-8988-52b5437b1e3c" absoluteBounds="0.75, 0.75, 2, 1.3862939453124987">
+      <DataClassMoniker Name="/LinqDataProviderDataContext/TaskListSite" />
+      <nestedChildShapes>
+        <elementListCompartment Id="986c78ba-773f-4e89-bf41-eb7bc5702b55" absoluteBounds="0.76500000000000057, 1.2100000000000009, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="404a07d6-ca8f-4b4f-8139-27a11937a14b" absoluteBounds="0.75, 3.125, 2, 2.9247054036458326">
+      <DataClassMoniker Name="/LinqDataProviderDataContext/TaskListName" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0b4fb8d5-403b-4da7-a39a-ec89e06a4453" absoluteBounds="0.76500000059604645, 3.5850000008940697, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 5.33735270182292); (3.5 : 5.33735270182292)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/LinqDataProviderDataContext/TaskListName/TaskListName_TaskListItem" />
+      <nodes>
+        <classShapeMoniker Id="404a07d6-ca8f-4b4f-8139-27a11937a14b" />
+        <classShapeMoniker Id="9b4b4adf-3ea2-4586-8687-1ae54acc7e8a" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="47ce3997-9bf3-4bc7-903c-6b28fa305afe" absoluteBounds="3.5, 1.75, 2, 1.3862939453125005">
+      <DataClassMoniker Name="/LinqDataProviderDataContext/TaskListSiteAssignment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="67ec34b8-2afb-429e-926d-47a2289826f3" absoluteBounds="3.5149999999999997, 2.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 3.125); (3.125 : 2.75); (3.125 : 3.5112939453125); (3.5 : 3.1362939453125)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/LinqDataProviderDataContext/TaskListName/TaskListName_TaskListSiteAssignment" />
+      <nodes>
+        <classShapeMoniker Id="404a07d6-ca8f-4b4f-8139-27a11937a14b" />
+        <classShapeMoniker Id="47ce3997-9bf3-4bc7-903c-6b28fa305afe" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 1.94314697265625); (3.5 : 1.94314697265625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/LinqDataProviderDataContext/TaskListSite/TaskListSite_TaskListSiteAssignment" />
+      <nodes>
+        <classShapeMoniker Id="167710e5-24b4-41b4-8988-52b5437b1e3c" />
+        <classShapeMoniker Id="47ce3997-9bf3-4bc7-903c-6b28fa305afe" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="d2fa74e3-2857-473d-a1a2-23fabf8a3201" absoluteBounds="6.875, 2.75, 2, 1.3862939453125">
+      <DataClassMoniker Name="/LinqDataProviderDataContext/TaskListItemSite" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0287552d-ad83-497e-bd2d-d90c70010ec0" absoluteBounds="6.89, 3.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.5 : 5.09375); (8.59375 : 5.09375); (8.59375 : 4.1362939453125)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/LinqDataProviderDataContext/TaskListItem/TaskListItem_TaskListItemSite" />
+      <nodes>
+        <classShapeMoniker Id="9b4b4adf-3ea2-4586-8687-1ae54acc7e8a" />
+        <classShapeMoniker Id="d2fa74e3-2857-473d-a1a2-23fabf8a3201" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 1.21875); (7.875 : 1.21875); (7.875 : 2.75)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/LinqDataProviderDataContext/TaskListSite/TaskListSite_TaskListItemSite" />
+      <nodes>
+        <classShapeMoniker Id="167710e5-24b4-41b4-8988-52b5437b1e3c" />
+        <classShapeMoniker Id="d2fa74e3-2857-473d-a1a2-23fabf8a3201" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

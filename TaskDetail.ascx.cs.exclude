@@ -1,0 +1,120 @@
+using System;
+using System.Data;
+using System.Drawing;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.HtmlControls;
+using System.Collections.Specialized;
+
+namespace BenefitTechnologyResources.GeneralTaskList
+{
+	/// <summary>
+	///		Summary description for TaskDetail.
+	/// </summary>
+	public partial  class TaskDetail : System.Web.UI.UserControl
+	{
+
+		protected void Page_Load(object sender, System.EventArgs e)
+		{
+			// Put user code to initialize the page here
+		}
+
+		protected string Subject( object container )
+		{
+			string text = DataBinder.Eval( container, "DataItem.Subject" ).ToString();
+
+			NameValueCollection StatusFontFlags = (NameValueCollection)Session["StatusFontFlagsCollection"];
+
+			string startTag = ( StatusFontFlags != null )
+				? StatusFontFlags.Get(DataBinder.Eval( container, "DataItem.Status" ).ToString())
+				: null;
+
+			return ( startTag != null ) ? startTag + text + "</Font>" : text;
+		}
+
+		protected string AssignedTo( object container )
+		{
+			try
+			{
+				object userID = DataBinder.Eval( container, "DataItem.AssignedUserID" );
+                object taskListID = DataBinder.Eval( container, "DataItem.TaskListID" );
+
+                DataRow user = ( userID is long )
+                    ? TaskList.FindUser( (long)userID, (long)taskListID )
+                    : null;
+
+				return ( user != null )
+					? "[" + user[ "Name" ].ToString() + "]"
+					: "";
+			}
+			catch
+			{
+				return "";
+			}
+		}
+
+		/// <summary>
+		/// Get task body
+		/// </summary>
+		/// <param name="container">Container</param>
+		/// <returns>Body text</returns>
+		protected string Body( object container )
+		{
+			string text = Server.HtmlDecode( DataBinder.Eval( container, "DataItem.Body" ).ToString() );
+
+			return text.Replace( "\r\n", "<br/>" );
+		}
+
+		/// <summary>
+		/// The Date/Time the Task was created
+		/// </summary>
+		public string TodayDate( object dateObj )
+		{
+			DateTime date = (DateTime)dateObj;
+
+			return ( DateTime.Today.Date.Equals( date.Date ) )
+				? "Today @ " + date.ToShortTimeString()
+				: date.ToString( "MM/dd/yy HH:mm:ss" );
+		}
+
+		/// <summary>
+		/// Show detail?
+		/// </summary>
+		/// <param name="dataItem"></param>
+		/// <returns></returns>
+		protected bool ShowDetail( object container )
+		{
+			string statusText = DataBinder.Eval( container, "DataItem.Status" ).ToString();
+
+			DataSet data = TaskList.GetUserPreferences( (UserInformation)Session["CurrentUser"] );
+
+			DataRow[] status = data.Tables[ "TaskListStatus" ].Select(
+				string.Format( "StatusDescription='{0}'", statusText ) );
+
+			if ( status.Length < 1 ) return false;
+
+			return ( data.Tables[ "TaskListStatusNotifyPreferences" ].Select(
+				string.Format( "StatusID='{0}' AND EnhancedSummary=1", status[ 0 ][ "StatusValue" ] ) ).Length > 0 );
+		}
+
+		#region Web Form Designer generated code
+		override protected void OnInit(EventArgs e)
+		{
+			//
+			// CODEGEN: This call is required by the ASP.NET Web Form Designer.
+			//
+			InitializeComponent();
+			base.OnInit(e);
+		}
+		
+		///		Required method for Designer support - do not modify
+		///		the contents of this method with the code editor.
+		/// </summary>
+		private void InitializeComponent()
+		{
+
+		}
+		#endregion
+	}
+}

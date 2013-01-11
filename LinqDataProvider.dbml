@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="TaskList" Class="LinqDataProviderDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=192.168.91.211;Initial Catalog=TaskList;Persist Security Info=True;User ID=TaskUser" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="TaskListConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.TaskListItems" Member="TaskListItems">
+    <Type Name="TaskListItem">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TaskListID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="OwnerUserID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="Subject" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="Body" Type="System.String" DbType="Text" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Status" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CategoryID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Priority" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AssignedUserID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="HoursWorked" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Workload" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DueDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ExcludeBody" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="TaskListItem_TaskListTimeRecording" Member="TaskListTimeRecordings" ThisKey="ID" OtherKey="TaskID" Type="TaskListTimeRecording" />
+      <Association Name="TaskListItem_TaskListItemSite" Member="TaskListItemSites" ThisKey="ID" OtherKey="TaskID" Type="TaskListItemSite" />
+      <Association Name="TaskListName_TaskListItem" Member="TaskListName" ThisKey="TaskListID" OtherKey="ID" Type="TaskListName" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TaskListTimeRecording" Member="TaskListTimeRecordings">
+    <Type Name="TaskListTimeRecording">
+      <Column Name="ID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TaskID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UserID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="StartTime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="StopTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ReminderTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="TaskListItem_TaskListTimeRecording" Member="TaskListItem" ThisKey="TaskID" OtherKey="ID" Type="TaskListItem" IsForeignKey="true" />
+      <Association Name="TaskListUser_TaskListTimeRecording" Member="TaskListUser" ThisKey="UserID" OtherKey="ID" Type="TaskListUser" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TaskListUsers" Member="TaskListUsers">
+    <Type Name="TaskListUser">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Username" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="PasswordHash" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="IsManager" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsAdministrator" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="StartupViewOption" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="StartupViewArgument" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ItemsToDisplay" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="ShouldNotify" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="NotifyPeriod" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="LastNotified" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="NotifyEmail" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="DisplayName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="NotifyMe" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsSystem" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="StatusFilter" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CategoryFilter" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AssignedFilter" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CalculateHoursWorked" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="OwnerFilter" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FullPageTaskView" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="ExcludeBody" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsGroup" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="LastPingTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="TaskListUser_TaskListTimeRecording" Member="TaskListTimeRecordings" ThisKey="ID" OtherKey="UserID" Type="TaskListTimeRecording" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TaskListSites" Member="TaskListSites">
+    <Type Name="TaskListSite">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Url" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Association Name="TaskListSite_TaskListSiteAssignment" Member="TaskListSiteAssignments" ThisKey="ID" OtherKey="SiteID" Type="TaskListSiteAssignment" />
+      <Association Name="TaskListSite_TaskListItemSite" Member="TaskListItemSites" ThisKey="ID" OtherKey="SiteID" Type="TaskListItemSite" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TaskListNames" Member="TaskListNames">
+    <Type Name="TaskListName">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="Closed" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="ClientName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="AccountExec" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="AECode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ProjectCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="SvcDeliverable" Type="System.String" DbType="Text" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="RestrictedStatus" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="DefaultCategory" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Site" Type="System.Int64" CanBeNull="false" />
+      <Association Name="TaskListName_TaskListItem" Member="TaskListItems" ThisKey="ID" OtherKey="TaskListID" Type="TaskListItem" />
+      <Association Name="TaskListName_TaskListSiteAssignment" Member="TaskListSiteAssignments" ThisKey="ID" OtherKey="TaskListID" Type="TaskListSiteAssignment" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TaskListSiteAssignments" Member="TaskListSiteAssignments">
+    <Type Name="TaskListSiteAssignment">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TaskListID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="SiteID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Association Name="TaskListName_TaskListSiteAssignment" Member="TaskListName" ThisKey="TaskListID" OtherKey="ID" Type="TaskListName" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+      <Association Name="TaskListSite_TaskListSiteAssignment" Member="TaskListSite" ThisKey="SiteID" OtherKey="ID" Type="TaskListSite" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TaskListItemSites" Member="TaskListItemSites">
+    <Type Name="TaskListItemSite">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TaskID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="SiteID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Association Name="TaskListItem_TaskListItemSite" Member="TaskListItem" ThisKey="TaskID" OtherKey="ID" Type="TaskListItem" IsForeignKey="true" />
+      <Association Name="TaskListSite_TaskListItemSite" Member="TaskListSite" ThisKey="SiteID" OtherKey="ID" Type="TaskListSite" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Function Name="dbo.GetMonitorTasks" Method="GetMonitorTasks">
+    <Parameter Name="userToken" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="GetMonitorTasksResult">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+</Database>

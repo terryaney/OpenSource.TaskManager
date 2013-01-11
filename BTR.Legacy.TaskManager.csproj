@@ -1,0 +1,633 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B535C475-CD46-498D-BD32-B322E9B51ECE}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>BenefitTechnologyResources.GeneralTaskList</RootNamespace>
+    <AssemblyName>BTR.Legacy.TaskManager</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <UseIISExpress>false</UseIISExpress>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BTR.Core.Utility">
+      <HintPath>..\..\Assemblies\BTR.Core.Utility.dll</HintPath>
+    </Reference>
+    <Reference Include="BTR.Data.Provider">
+      <HintPath>..\..\Assemblies\BTR.Data.Provider.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib">
+      <HintPath>..\..\Assemblies\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="About.aspx" />
+    <Content Include="Account\ChangePassword.aspx" />
+    <Content Include="Account\ChangePasswordSuccess.aspx" />
+    <Content Include="Account\Login.aspx" />
+    <Content Include="Account\Register.aspx" />
+    <Content Include="AdminReport.aspx" />
+    <Content Include="AltTaskNotification.xsl" />
+    <Content Include="App_Themes\Default\images\print.gif" />
+    <Content Include="App_Themes\Default\images\print.png" />
+    <Content Include="App_Themes\Default\images\print32.gif" />
+    <Content Include="App_Themes\Default\images\print32_hi.gif" />
+    <Content Include="App_Themes\Default\images\print32_map.gif" />
+    <Content Include="App_Themes\Default\images\print36.gif" />
+    <Content Include="App_Themes\Default\images\refresh.gif" />
+    <Content Include="App_Themes\Default\images\refresh2_hi.gif" />
+    <Content Include="App_Themes\Default\images\refresh32.gif" />
+    <Content Include="App_Themes\Default\images\refresh32.png" />
+    <Content Include="App_Themes\Default\images\refresh32_map.gif" />
+    <Content Include="App_Themes\Default\layout.css" />
+    <Content Include="AttachmentList.ascx" />
+    <Content Include="AttachmentSummary.ascx" />
+    <Content Include="clientaccesspolicy.xml" />
+    <Content Include="ManageSites.aspx" />
+    <Content Include="images\alert.gif" />
+    <Content Include="images\billinginfo.gif" />
+    <Content Include="images\bug.gif" />
+    <Content Include="images\Bug16.gif" />
+    <Content Include="images\Bug22x30.gif" />
+    <Content Include="images\Bug24.gif" />
+    <Content Include="images\cancel.gif" />
+    <Content Include="images\change.gif" />
+    <Content Include="images\changepassword.gif" />
+    <Content Include="images\delete.gif" />
+    <Content Include="images\down.gif" />
+    <Content Include="images\email.gif" />
+    <Content Include="images\feature.gif" />
+    <Content Include="images\foldersettings.gif" />
+    <Content Include="images\general.gif" />
+    <Content Include="images\info.gif" />
+    <Content Include="images\kb.gif" />
+    <Content Include="images\preferences.gif" />
+    <Content Include="images\proposal.gif" />
+    <Content Include="images\question.gif" />
+    <Content Include="images\save.gif" />
+    <Content Include="images\security.gif" />
+    <Content Include="images\spec-sheet.gif" />
+    <Content Include="images\task.gif" />
+    <Content Include="images\tasklist.gif" />
+    <Content Include="images\up.gif" />
+    <Content Include="images\user16.gif" />
+    <Content Include="images\userproperties.gif" />
+    <Content Include="Administration.master" />
+    <Content Include="LoggedIn.master" />
+    <Content Include="MasterPage.master" />
+    <Content Include="release.compilation.config" />
+    <None Include="LinqDataProvider.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>LinqDataProvider.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+      <CustomToolNamespace>BenefitTechnologyResources.GeneralTaskList.Linq</CustomToolNamespace>
+    </None>
+    <None Include="Stored Procedures\TaskList_Add.sql" />
+    <None Include="Stored Procedures\TaskList_AddCategory.sql" />
+    <None Include="Stored Procedures\TaskList_AddStartupTaskListID.sql" />
+    <None Include="Stored Procedures\TaskList_AddStatusShowPreference.sql" />
+    <None Include="Stored Procedures\TaskList_AddStatusType.sql" />
+    <None Include="Stored Procedures\TaskList_AddUser.sql" />
+    <None Include="Stored Procedures\TaskList_AddUserToTaskList.sql" />
+    <None Include="Stored Procedures\TaskList_ChangeStartupTaskListID.sql" />
+    <None Include="Stored Procedures\TaskList_ChangeStartupViewOption.sql" />
+    <None Include="Stored Procedures\TaskList_ClearStatusShowPreferences.sql" />
+    <None Include="Stored Procedures\TaskList_CreateTaskList.sql" />
+    <None Include="Stored Procedures\TaskList_Delete.sql" />
+    <None Include="Stored Procedures\TaskList_DeleteCategory.sql" />
+    <None Include="Stored Procedures\TaskList_DeleteStatusType.sql" />
+    <None Include="Stored Procedures\TaskList_DeleteTaskList.sql" />
+    <None Include="Stored Procedures\TaskList_DeleteUser.sql" />
+    <None Include="Stored Procedures\TaskList_GetCategoryByID.sql" />
+    <None Include="Stored Procedures\TaskList_GetCategoryList.sql" />
+    <None Include="Stored Procedures\TaskList_GetChangedTasksFromTaskList.sql" />
+    <None Include="Stored Procedures\TaskList_GetNotificationEmail.sql" />
+    <None Include="Stored Procedures\TaskList_GetNumberOfItemsToDisplayPerPage.sql" />
+    <None Include="Stored Procedures\TaskList_GetStartupTaskListID.sql" />
+    <None Include="Stored Procedures\TaskList_GetStartupViewOption.sql" />
+    <None Include="Stored Procedures\TaskList_GetStatusList.sql" />
+    <None Include="Stored Procedures\TaskList_GetStatusTypeByID.sql" />
+    <None Include="Stored Procedures\TaskList_GetTaskList.sql" />
+    <None Include="Stored Procedures\TaskList_GetTaskListItem.sql" />
+    <None Include="Stored Procedures\TaskList_GetTaskListList.sql" />
+    <None Include="Stored Procedures\TaskList_GetTaskListProperties.sql" />
+    <None Include="Stored Procedures\TaskList_GetUserInformation.sql" />
+    <None Include="Stored Procedures\TaskList_GetUserList.sql" />
+    <None Include="Stored Procedures\TaskList_GetUserProperties.sql" />
+    <None Include="Stored Procedures\TaskList_GetUsersAssignedToTaskList.sql" />
+    <None Include="Stored Procedures\TaskList_GetUserSortOrderPreferences.sql" />
+    <None Include="Stored Procedures\TaskList_GetUserStatusShowPreferences.sql" />
+    <None Include="Stored Procedures\TaskList_GetUserTaskLists.sql" />
+    <None Include="Stored Procedures\TaskList_LogUserIn.sql" />
+    <None Include="Stored Procedures\TaskList_LogUserInFromCookie.sql" />
+    <None Include="Stored Procedures\TaskList_ModifyUser.sql" />
+    <None Include="Stored Procedures\TaskList_RemoveUserFromTaskList.sql" />
+    <None Include="Stored Procedures\TaskList_RenameTaskList.sql" />
+    <None Include="Stored Procedures\TaskList_SetNumberOfItemsToDisplayPerPage.sql" />
+    <None Include="Stored Procedures\TaskList_UpdateCategory.sql" />
+    <None Include="Stored Procedures\TaskList_UpdateNotificationEmail.sql" />
+    <None Include="Stored Procedures\TaskList_UpdateSortOrderPreferences.sql" />
+    <None Include="Stored Procedures\TaskList_UpdateStatusType.sql" />
+    <None Include="Stored Procedures\TaskList_UpdateUserNotification.sql" />
+    <Content Include="IncludeExclude.ascx" />
+    <Content Include="Login.aspx" />
+    <Content Include="ManageApplication.aspx" />
+    <Content Include="ManageNotification.aspx" />
+    <Content Include="ManageTaskList.aspx" />
+    <Content Include="ManageUsers.aspx" />
+    <Content Include="Message.aspx" />
+    <Content Include="MyTasks.aspx" />
+    <Content Include="MyTasksReport.aspx" />
+    <Content Include="MyTasksSummary.ascx" />
+    <Content Include="Notifications.ascx" />
+    <Content Include="PendingNotifications.ascx" />
+    <Content Include="Preferences.aspx" />
+    <Content Include="Report.aspx" />
+    <Content Include="Styles\Site.css" />
+    <Content Include="Default.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="Scripts\jquery-1.4.1-vsdoc.js" />
+    <Content Include="Scripts\jquery-1.4.1.js" />
+    <Content Include="Scripts\jquery-1.4.1.min.js" />
+    <Content Include="Summary.aspx" />
+    <Content Include="SystemError.aspx" />
+    <Content Include="Task.aspx" />
+    <Content Include="TaskEdit.ascx" />
+    <Content Include="TaskEditTemplate.ascx" />
+    <Content Include="TaskFilter.ascx" />
+    <Content Include="TaskListSummary.ascx" />
+    <Content Include="TaskNotification.xsl" />
+    <Content Include="TaskReport.ascx" />
+    <Content Include="Tasks.ascx" />
+    <Content Include="TaskSummary.ascx" />
+    <Content Include="TasksWS.asmx" />
+    <Content Include="TimeRecording.svc" />
+    <Content Include="TimeRecordingWS.asmx" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <None Include="TaskDetail.ascx.cs.exclude" />
+    <None Include="TaskDetail.ascx.exclude" />
+    <None Include="TimeRecordingWS.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="About.aspx.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="About.aspx.designer.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\ChangePassword.aspx.cs">
+      <DependentUpon>ChangePassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\ChangePassword.aspx.designer.cs">
+      <DependentUpon>ChangePassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\ChangePasswordSuccess.aspx.cs">
+      <DependentUpon>ChangePasswordSuccess.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\ChangePasswordSuccess.aspx.designer.cs">
+      <DependentUpon>ChangePasswordSuccess.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\Register.aspx.cs">
+      <DependentUpon>Register.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\Register.aspx.designer.cs">
+      <DependentUpon>Register.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Administration.master.designer.cs">
+      <DependentUpon>Administration.master</DependentUpon>
+    </Compile>
+    <Compile Include="AdminReport.aspx.designer.cs">
+      <DependentUpon>AdminReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AttachmentList.ascx.designer.cs">
+      <DependentUpon>AttachmentList.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="AttachmentSummary.ascx.designer.cs">
+      <DependentUpon>AttachmentSummary.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageSites.aspx.designer.cs">
+      <DependentUpon>ManageSites.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageTaskList.aspx.designer.cs">
+      <DependentUpon>ManageTaskList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SafeCheckBoxList.cs" />
+    <Compile Include="ExtensionMethods.cs" />
+    <Compile Include="ManageSites.aspx.cs">
+      <DependentUpon>ManageSites.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="IncludeExclude.ascx.designer.cs">
+      <DependentUpon>IncludeExclude.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="LinqDataProvider.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LinqDataProvider.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="LinqDataProvider.partial.cs" />
+    <Compile Include="LoggedIn.master.designer.cs">
+      <DependentUpon>LoggedIn.master</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageApplication.aspx.designer.cs">
+      <DependentUpon>ManageApplication.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageNotification.aspx.designer.cs">
+      <DependentUpon>ManageNotification.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageUsers.aspx.designer.cs">
+      <DependentUpon>ManageUsers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPage.master.designer.cs">
+      <DependentUpon>MasterPage.master</DependentUpon>
+    </Compile>
+    <Compile Include="Message.aspx.designer.cs">
+      <DependentUpon>Message.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MyTasks.aspx.designer.cs">
+      <DependentUpon>MyTasks.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MyTasksReport.aspx.designer.cs">
+      <DependentUpon>MyTasksReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MyTasksSummary.ascx.designer.cs">
+      <DependentUpon>MyTasksSummary.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Notifications.ascx.designer.cs">
+      <DependentUpon>Notifications.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="PendingNotifications.ascx.designer.cs">
+      <DependentUpon>PendingNotifications.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Preferences.aspx.designer.cs">
+      <DependentUpon>Preferences.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report.aspx.designer.cs">
+      <DependentUpon>Report.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitesData.cs" />
+    <Compile Include="Summary.aspx.cs">
+      <DependentUpon>Summary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Summary.aspx.designer.cs">
+      <DependentUpon>Summary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SystemError.aspx.cs">
+      <DependentUpon>SystemError.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SystemError.aspx.designer.cs">
+      <DependentUpon>SystemError.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Task.aspx.cs">
+      <DependentUpon>Task.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Task.aspx.designer.cs">
+      <DependentUpon>Task.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TaskEdit.ascx.cs">
+      <DependentUpon>TaskEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TaskEdit.ascx.designer.cs">
+      <DependentUpon>TaskEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="TaskEditTemplate.ascx.cs">
+      <DependentUpon>TaskEditTemplate.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TaskEditTemplate.ascx.designer.cs">
+      <DependentUpon>TaskEditTemplate.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="TaskFilter.ascx.cs">
+      <DependentUpon>TaskFilter.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TaskFilter.ascx.designer.cs">
+      <DependentUpon>TaskFilter.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="TaskListSummary.ascx.cs">
+      <DependentUpon>TaskListSummary.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TaskListSummary.ascx.designer.cs">
+      <DependentUpon>TaskListSummary.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="TaskReport.ascx.cs">
+      <DependentUpon>TaskReport.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TaskReport.ascx.designer.cs">
+      <DependentUpon>TaskReport.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Tasks.ascx.cs">
+      <DependentUpon>Tasks.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Tasks.ascx.designer.cs">
+      <DependentUpon>Tasks.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="TaskSummary.ascx.cs">
+      <DependentUpon>TaskSummary.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TaskSummary.ascx.designer.cs">
+      <DependentUpon>TaskSummary.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="WordWrap.cs" />
+    <Compile Include="Attachments.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Attachments.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="AttachmentsData.cs" />
+    <Compile Include="ConfigData.cs" />
+    <Compile Include="CriteriaData.cs" />
+    <Compile Include="DataProviderHelper.cs" />
+    <Compile Include="Administration.master.cs">
+      <DependentUpon>Administration.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminReport.aspx.cs">
+      <DependentUpon>AdminReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ITimeRecording.cs" />
+    <Compile Include="NotificationsData.cs" />
+    <Compile Include="NotificationSink.cs" />
+    <Compile Include="CategoryItem.cs" />
+    <Compile Include="StatusItem.cs" />
+    <Compile Include="Pop3.cs" />
+    <Compile Include="SafeDropDownList.cs" />
+    <Compile Include="ServiceCache.cs" />
+    <Compile Include="SummaryData.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SummaryData.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TaskListData.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TaskListData.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TaskProvider.cs" />
+    <Compile Include="TasksData.cs" />
+    <Compile Include="TasksWS.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="TimeRecording.cs" />
+    <Compile Include="TimeRecordingWS.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="WebService.cs" />
+    <Compile Include="App_GlobalResources\Resource.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resource.resx</DependentUpon>
+    </Compile>
+    <Compile Include="AttachmentList.ascx.cs">
+      <DependentUpon>AttachmentList.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AttachmentSummary.ascx.cs">
+      <DependentUpon>AttachmentSummary.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="IncludeExclude.ascx.cs">
+      <DependentUpon>IncludeExclude.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LoggedIn.master.cs">
+      <DependentUpon>LoggedIn.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageApplication.aspx.cs">
+      <DependentUpon>ManageApplication.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageNotification.aspx.cs">
+      <DependentUpon>ManageNotification.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageTaskList.aspx.cs">
+      <DependentUpon>ManageTaskList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageUsers.aspx.cs">
+      <DependentUpon>ManageUsers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPage.master.cs">
+      <DependentUpon>MasterPage.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Message.aspx.cs">
+      <DependentUpon>Message.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MyTasks.aspx.cs">
+      <DependentUpon>MyTasks.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MyTasksReport.aspx.cs">
+      <DependentUpon>MyTasksReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MyTasksSummary.ascx.cs">
+      <DependentUpon>MyTasksSummary.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Notifications.ascx.cs">
+      <DependentUpon>Notifications.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PendingNotifications.ascx.cs">
+      <DependentUpon>PendingNotifications.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Preferences.aspx.cs">
+      <DependentUpon>Preferences.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Report.aspx.cs">
+      <DependentUpon>Report.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Account\Web.config" />
+    <Content Include="Site.Master" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Attachments.xsc">
+      <DependentUpon>Attachments.xsd</DependentUpon>
+    </None>
+    <None Include="Attachments.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Attachments.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Attachments.xss">
+      <DependentUpon>Attachments.xsd</DependentUpon>
+    </None>
+    <None Include="ClassDiagram.cd" />
+    <None Include="SummaryData.xsc">
+      <DependentUpon>SummaryData.xsd</DependentUpon>
+    </None>
+    <None Include="SummaryData.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>SummaryData.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="SummaryData.xss">
+      <DependentUpon>SummaryData.xsd</DependentUpon>
+    </None>
+    <None Include="TaskListData.xsc">
+      <DependentUpon>TaskListData.xsd</DependentUpon>
+    </None>
+    <None Include="TaskListData.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TaskListData.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TaskListData.xss">
+      <DependentUpon>TaskListData.xsd</DependentUpon>
+    </None>
+    <None Include="TaskListData.xsx">
+      <DependentUpon>TaskListData.xsd</DependentUpon>
+    </None>
+    <Content Include="App_Themes\Default\SkinFile.skin" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Resource.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Resource.designer.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Data.resx" />
+    <None Include="LinqDataProvider.dbml.layout">
+      <DependentUpon>LinqDataProvider.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>49485</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>
+          </IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

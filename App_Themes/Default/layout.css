@@ -1,0 +1,639 @@
+*
+{
+	font-family: Verdana, Tahoma, Arial, Sans-Serif;
+	font-size: 11px;
+}
+
+body, form
+{
+	background: LightSteelBlue;
+}
+
+table
+{
+	border: none 0px;
+}
+/*
+div
+{
+	border-color: Gray;
+	background-color: WhiteSmoke;
+}
+*/
+hr
+{
+	width: 100%;
+	color: Gainsboro;
+}
+
+a
+{
+	color: Navy;
+	text-decoration: none;
+}
+
+a:active
+{
+	color: Navy;
+	text-decoration: none;
+}
+
+a:visited
+{
+	color: Navy;
+	text-decoration: none;
+}
+
+.DivLabel
+{
+	font-family: Verdana;
+	font-size: 11px;
+	background-color: White;
+	padding: 0px 0px 0px 0px;
+}
+
+.DivContent
+{
+	padding: 5px 5px 5px 5px;
+	border: solid 1px gray;
+	background-color: White;
+}
+
+.LabelFont
+{
+	font-family: Verdana;
+	font-size: 13px;
+	font-weight: bold;
+}
+
+.PanelContent
+{
+/*	border: solid 1px Gray;
+	background-color: Whitesmoke;
+	background: Whitesmoke;*/
+}
+
+.HeaderDiv
+{
+	padding: 4px;
+	border: none 0px;
+	background-color: White;
+}
+
+.Table
+{
+	padding: 4px;
+	border: solid 1px lightsteelblue;
+}
+
+.TableHead td
+{
+	padding: 4px;
+	background-color: whitesmoke;
+}
+
+.TableCell td
+{
+}
+
+.Attachment
+{
+	vertical-align: middle;
+	padding-bottom: 4px;
+}
+
+.Attachment span.right
+{
+	float: right;
+	padding-left: 4px;
+	text-align: right;
+}
+
+.Attachment span
+{
+	padding-left: 4px;
+	color: Gray;
+}
+
+.Attachment a
+{
+	padding: 2px 2px 2px 2px;
+}
+
+.Attachment a:hover
+{
+/*	background-color: lightsteelblue;*/
+	text-decoration: underline;
+}
+
+.Attachment .time
+{
+	font-size: 6pt;
+}
+
+#MenuContent
+{
+/*	float: left;
+	width: 190px;
+	left: 10px;
+	top: 10px;
+	margin-right: 4px;*/
+	width: 154px;
+	border: solid 1px gray;
+	padding: 8px;
+	background-color: Whitesmoke;
+	vertical-align: top;
+}
+
+#CenterContent
+{
+/*	position: absolute;*/
+/*	margin-left: 10px;*/
+/*	margin-right: 10px;
+	margin-top: 10px;*/
+	width: auto;
+	border: solid 1px Gray;
+	padding: 8px;
+	text-align: left;
+	background-color: White;
+	vertical-align: top;
+}
+
+#LoginContent
+{
+	background-color: Whitesmoke;
+	width: 180px;
+	border: solid 1px Gray;
+	padding: 4px;
+}
+
+.assignedTo
+{
+	font-style: italic;
+	color: Green;
+}
+
+table.taskCheckBoxes td
+{
+	padding: 0px;
+	white-space: nowrap;
+}
+
+table.taskCheckBoxes input
+{
+	padding: 0px;
+	width: 10pt;
+	height: 10pt;
+	vertical-align: middle;
+}
+
+table.taskCheckBoxes label
+{
+	vertical-align: middle;
+	font-size: 7pt;
+	padding-left: 2px;
+	padding-right: 4px;
+}
+
+.excludeList
+{
+	width: 300px;
+	height: 100px;
+}
+
+.includeList
+{
+	width: 300px;
+	height: 100px;
+}
+
+.tasks
+{
+	margin-top: 4px;
+	width: 100%;
+	border: solid 1px gainsboro;
+}
+
+.tasks .detail
+{
+	background-color: #F0FFF0;
+}
+
+.adminReport td, .adminReport th
+{
+	padding: 4px;
+}
+
+.adminReport .taskPager td
+{
+	padding: 1px;
+}
+
+.tasks .selected
+{
+	background-color: #F0F0FF;
+}
+
+.taskSelect
+{
+	text-align: center;
+	width: 10px;
+	vertical-align: top;
+	padding: 2px;
+}
+
+.taskSummary
+{
+	padding: 4px;
+}
+
+.taskHeader
+{
+	background-color: whitesmoke;
+}
+
+.taskHeader td
+{
+	border-bottom: solid 1px gainsboro;
+}
+
+.taskPager
+{
+}
+
+.taskPager td span
+{
+	background-color: lightsteelblue;
+	padding: 4px;
+	height: 10pt;
+}
+
+.timestamp
+{
+	color: Navy;
+}
+
+.changestamp
+{
+	color: #777777;
+	font-style: italic;
+}
+
+.ellipsis
+{
+	color: #888888;
+}
+
+.summaryID
+{
+	color: #7050C0;
+	font-weight: bold;
+}
+
+.summaryText
+{
+	margin-right: 8px;
+	color: #707070;
+	font-size: 8pt;
+}
+
+.summaryModified
+{
+	color: Black;
+}
+
+.summaryBy
+{
+	color: Black;
+}
+
+.summaryStatus
+{
+	color: Red;
+}
+
+.summaryPriority
+{
+	color: Red;
+}
+
+.summaryHoursWorked
+{
+	color: Blue;
+}
+
+.summaryWorkload
+{
+	color: Red;
+	font-weight: bold;
+}
+
+.nowrap
+{
+	white-space: nowrap;
+}
+
+.listName
+{
+/*	background-color: whitesmoke;*/
+	padding: 0px 0px 4px 4px;
+	margin-left: 8px;
+	float: right;
+	text-align: right;
+}
+
+.listName, .listName a, .listName a:active, .listName a:visited, .listNameColor
+{
+	color: #707070;
+}
+
+.listNameEdit
+{
+	color: #707070;
+	float: right;
+}
+
+.categoryImage
+{
+	float: right;
+	padding: 0px 0px 4px 4px;
+}
+
+.pageHelp
+{
+	border: solid 1px gray;
+	padding: 4px;
+	background-color: whitesmoke;
+}
+
+.task
+{
+	background-color: White;
+}
+
+.alternatingTask
+{
+	background-color: ivory;
+}
+
+.detailEdit
+{
+}
+
+.attachments
+{
+}
+
+.menu
+{
+	width: 100%;
+}
+
+.menuGroup
+{
+	padding: 8px 2px 4px 0px;
+	color: Black;
+	font-weight: bold;
+}
+
+.menuGroup a:hover
+{
+	text-decoration: none;
+}
+
+table.menuItem
+{
+	width: 154px;
+}
+
+table.menuItem td
+{
+	padding: 4px 2px 4px 2px;
+}
+
+table.menuItem img
+{
+	margin-right: 4px;
+}
+
+.selected
+{
+	background-color: lightsteelblue;
+}
+
+a:hover
+{
+	text-decoration: underline;
+}
+
+.refreshButton
+{
+	background-image: url( images/refresh32_map.gif );
+	background-repeat: no-repeat;
+	width: 32px;
+	height: 32px;
+	display: block;
+}
+
+.refreshButton a
+{
+	width: 32px;
+	height: 32px;
+	display: block;
+}
+
+.refreshButton a:hover
+{
+	background-image: url( images/refresh32_map.gif );
+	background-repeat: no-repeat;
+	background-position: -32px 0px;
+	cursor: hand;
+}
+
+.printButton
+{
+	background-image: url( images/print32_map.gif );
+	background-repeat: no-repeat;
+	width: 32px;
+	height: 32px;
+	display: block;
+}
+
+.printButton a
+{
+	width: 32px;
+	height: 32px;
+	display: block;
+}
+
+.printButton a:hover
+{
+	background-image: url( images/print32_map.gif );
+	background-repeat: no-repeat;
+	background-position: -32px 0px;
+	cursor: hand;
+}
+
+.pendingList
+{
+	margin-bottom: 8px;
+	border: solid 1px firebrick;
+	background-color: #FFF4FF;
+	font-weight: bold;
+	padding: 4px;
+	width: 154px;
+}
+
+.pendingList .name
+{
+}
+
+.pendingList .items
+{
+}
+
+.pendingList .item
+{
+}
+
+.pendingList .item a
+{
+}
+
+.buttonPanel
+{
+	float: left;
+}
+
+.criteriaPanel
+{
+/*	float: right;*/
+	white-space: nowrap;
+}
+
+.criteriaPanel .row
+{
+	display: block;
+	float: none;
+	clear: both;
+	padding: 0px 0px 2px 0px;
+	height: 16px;
+}
+
+.criteriaPanel .label
+{
+	width: 70px;
+	font-weight: bold;
+	text-align: right;
+	white-space: nowrap;
+	height: 16px;
+	vertical-align: middle;
+}
+
+.criteriaPanel .alignTop
+{
+	vertical-align: top;
+}
+
+.criteriaPanel .input
+{
+/*	white-space: nowrap;*/
+	height: 16px;
+}
+
+.criteriaPanel .smallInput
+{
+	white-space: nowrap;
+	padding: 0px 0px 2px 0px;
+}
+
+.brace
+{
+	color: Green;
+}
+
+.pageTitle
+{
+	font-size: 16pt;
+	margin-bottom: 4px;
+}
+
+.status_Open
+{
+	color: Black;
+	font-weight: bold;
+}
+
+.status_InProgress
+{
+	color: Green;
+	font-weight: bold;
+}
+
+.status_Review
+{
+	color: Blue;
+	font-weight: bold;
+}
+
+.status_PublishtoLive
+{
+	color: #00C000;
+	font-weight: bold;
+}
+
+.workload_Minor
+{
+	color: Red;
+}
+
+.workload_Major
+{
+	color: Blue;
+}
+
+.priority_Low
+{
+	color: Gray;
+}
+
+.priority_Medium
+{
+	color: Orange;
+}
+
+.priority_High
+{
+	color: Red;
+}
+
+.subject
+{
+	font-weight: bold;
+}
+
+.topPadding
+{
+	padding-top: 8px;
+}
+
+.attachmentSummary
+{
+	background-color: whitesmoke;
+	padding: 4px 4px 0px 4px;
+}
+
+.billingInfoRequired
+{
+	background-color: #FF8080;
+	text-align: center;
+	padding: 4px;
+	margin-top: 4px;
+}
+
+.billingInfoRequired a, .billingInfoRequired a:visited
+{
+	color: white;
+	font-size: 10pt;
+	font-style: italic;
+}

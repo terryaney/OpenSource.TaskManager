@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://secure.benefittech.com/Tasks/" xmlns:s1="http://microsoft.com/wsdl/types/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://secure.benefittech.com/Tasks/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://secure.benefittech.com/Tasks/">
+      <s:import namespace="http://microsoft.com/wsdl/types/" />
+      <s:element name="Login">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="LoginResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetActiveTasks">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetActiveTasksResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetActiveTasksResult" type="tns:ArrayOfTaskList" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTaskList">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="TaskList" nillable="true" type="tns:TaskList" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="TaskList">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Tasks" type="tns:ArrayOfTask" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfTask">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Task" nillable="true" type="tns:Task" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Task">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Details" type="tns:ArrayOfTaskDetailItem" />
+          <s:element minOccurs="0" maxOccurs="1" name="TaskList" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfTaskDetailItem">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="TaskDetailItem" nillable="true" type="tns:TaskDetailItem" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="TaskDetailItem">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="TaskId" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="TaskList" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Summary" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Detail" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TimeRecording" type="tns:ArrayOfTaskTimeRecord" />
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s1:guid" />
+          <s:element minOccurs="1" maxOccurs="1" name="Progress" type="s:float" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfTaskTimeRecord">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="TaskTimeRecord" nillable="true" type="tns:TaskTimeRecord" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="TaskTimeRecord">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s1:guid" />
+          <s:element minOccurs="1" maxOccurs="1" name="TaskId" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="StartTime" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="StopTime" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReminderTime" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="TaskDetailId" type="s1:guid" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="StartWork">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="taskId" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="workId" type="s1:guid" />
+            <s:element minOccurs="1" maxOccurs="1" name="reminderMinutes" nillable="true" type="s:double" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartWorkResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartWorkResult" type="tns:ArrayOfTaskTimeRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StopWork">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="taskId" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="workId" type="s1:guid" />
+            <s:element minOccurs="1" maxOccurs="1" name="elapsedMinutes" nillable="true" type="s:double" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StopWorkResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StopWorkResult" type="tns:ArrayOfTaskTimeRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetChanges">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetChangesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetChangesResult" type="tns:ArrayOfTask" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://microsoft.com/wsdl/types/">
+      <s:simpleType name="guid">
+        <s:restriction base="s:string">
+          <s:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" />
+        </s:restriction>
+      </s:simpleType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="LoginSoapIn">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="LoginSoapOut">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetActiveTasksSoapIn">
+    <wsdl:part name="parameters" element="tns:GetActiveTasks" />
+  </wsdl:message>
+  <wsdl:message name="GetActiveTasksSoapOut">
+    <wsdl:part name="parameters" element="tns:GetActiveTasksResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartWorkSoapIn">
+    <wsdl:part name="parameters" element="tns:StartWork" />
+  </wsdl:message>
+  <wsdl:message name="StartWorkSoapOut">
+    <wsdl:part name="parameters" element="tns:StartWorkResponse" />
+  </wsdl:message>
+  <wsdl:message name="StopWorkSoapIn">
+    <wsdl:part name="parameters" element="tns:StopWork" />
+  </wsdl:message>
+  <wsdl:message name="StopWorkSoapOut">
+    <wsdl:part name="parameters" element="tns:StopWorkResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetChangesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetChanges" />
+  </wsdl:message>
+  <wsdl:message name="GetChangesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetChangesResponse" />
+  </wsdl:message>
+  <wsdl:portType name="TimeRecordingWSSoap">
+    <wsdl:operation name="Login">
+      <wsdl:input message="tns:LoginSoapIn" />
+      <wsdl:output message="tns:LoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveTasks">
+      <wsdl:input message="tns:GetActiveTasksSoapIn" />
+      <wsdl:output message="tns:GetActiveTasksSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartWork">
+      <wsdl:input message="tns:StartWorkSoapIn" />
+      <wsdl:output message="tns:StartWorkSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StopWork">
+      <wsdl:input message="tns:StopWorkSoapIn" />
+      <wsdl:output message="tns:StopWorkSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetChanges">
+      <wsdl:input message="tns:GetChangesSoapIn" />
+      <wsdl:output message="tns:GetChangesSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="TimeRecordingWSSoap" type="tns:TimeRecordingWSSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Login">
+      <soap:operation soapAction="http://secure.benefittech.com/Tasks/Login" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveTasks">
+      <soap:operation soapAction="http://secure.benefittech.com/Tasks/GetActiveTasks" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartWork">
+      <soap:operation soapAction="http://secure.benefittech.com/Tasks/StartWork" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StopWork">
+      <soap:operation soapAction="http://secure.benefittech.com/Tasks/StopWork" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetChanges">
+      <soap:operation soapAction="http://secure.benefittech.com/Tasks/GetChanges" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="TimeRecordingWSSoap12" type="tns:TimeRecordingWSSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Login">
+      <soap12:operation soapAction="http://secure.benefittech.com/Tasks/Login" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveTasks">
+      <soap12:operation soapAction="http://secure.benefittech.com/Tasks/GetActiveTasks" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartWork">
+      <soap12:operation soapAction="http://secure.benefittech.com/Tasks/StartWork" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StopWork">
+      <soap12:operation soapAction="http://secure.benefittech.com/Tasks/StopWork" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetChanges">
+      <soap12:operation soapAction="http://secure.benefittech.com/Tasks/GetChanges" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="TimeRecordingWS">
+    <wsdl:port name="TimeRecordingWSSoap" binding="tns:TimeRecordingWSSoap">
+      <soap:address location="https://secure.benefittech.com/tasks/TimeRecordingWS.asmx" />
+    </wsdl:port>
+    <wsdl:port name="TimeRecordingWSSoap12" binding="tns:TimeRecordingWSSoap12">
+      <soap12:address location="https://secure.benefittech.com/tasks/TimeRecordingWS.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
