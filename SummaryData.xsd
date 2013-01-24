@@ -3,54 +3,60 @@
   <xs:annotation>
     <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
       <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
-        <Connections>
-        </Connections>
-        <Tables>
-        </Tables>
-        <Sources>
-        </Sources>
+        <Connections />
+        <Tables />
+        <Sources />
       </DataSource>
     </xs:appinfo>
   </xs:annotation>
-  <xs:element name="SummaryData" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="SummaryData" msprop:Generator_DataSetName="SummaryData">
+  <xs:element name="SummaryData" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="SummaryData" msprop:Generator_UserDSName="SummaryData">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="TaskList" msprop:Generator_UserTableName="TaskList" msprop:Generator_RowDeletedName="TaskListRowDeleted" msprop:Generator_RowChangedName="TaskListRowChanged" msprop:Generator_RowClassName="TaskListRow" msprop:Generator_RowChangingName="TaskListRowChanging" msprop:Generator_RowEvArgName="TaskListRowChangeEvent" msprop:Generator_RowEvHandlerName="TaskListRowChangeEventHandler" msprop:Generator_TableClassName="TaskListDataTable" msprop:Generator_TableVarName="tableTaskList" msprop:Generator_RowDeletingName="TaskListRowDeleting" msprop:Generator_TablePropName="TaskList">
+        <xs:element name="TaskList" msprop:Generator_UserTableName="TaskList" msprop:Generator_RowEvArgName="TaskListRowChangeEvent" msprop:Generator_TableVarName="tableTaskList" msprop:Generator_TablePropName="TaskList" msprop:Generator_RowDeletingName="TaskListRowDeleting" msprop:Generator_RowChangingName="TaskListRowChanging" msprop:Generator_RowDeletedName="TaskListRowDeleted" msprop:Generator_RowEvHandlerName="TaskListRowChangeEventHandler" msprop:Generator_TableClassName="TaskListDataTable" msprop:Generator_RowChangedName="TaskListRowChanged" msprop:Generator_RowClassName="TaskListRow">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="id" msprop:Generator_UserColumnName="id" msprop:Generator_ColumnPropNameInRow="id" msprop:Generator_ColumnVarNameInTable="columnid" msprop:Generator_ColumnPropNameInTable="idColumn" type="xs:string" />
-              <xs:element name="Name" msprop:Generator_UserColumnName="Name" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInTable="NameColumn" type="xs:string" minOccurs="0" />
-              <xs:element name="Priority" msprop:Generator_UserTableName="Priority" msprop:Generator_RowDeletedName="PriorityRowDeleted" msprop:Generator_RowChangedName="PriorityRowChanged" msprop:Generator_RowClassName="PriorityRow" msprop:Generator_RowChangingName="PriorityRowChanging" msprop:Generator_RowEvArgName="PriorityRowChangeEvent" msprop:Generator_RowEvHandlerName="PriorityRowChangeEventHandler" msprop:Generator_TableClassName="PriorityDataTable" msprop:Generator_TableVarName="tablePriority" msprop:Generator_RowDeletingName="PriorityRowDeleting" msprop:Generator_TablePropName="Priority" minOccurs="0" maxOccurs="unbounded">
+              <xs:element name="id" msprop:Generator_ColumnVarNameInTable="columnid" msprop:Generator_ColumnPropNameInRow="id" msprop:Generator_ColumnPropNameInTable="idColumn" msprop:Generator_UserColumnName="id" type="xs:string" />
+              <xs:element name="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnPropNameInTable="NameColumn" msprop:Generator_UserColumnName="Name" type="xs:string" minOccurs="0" />
+              <xs:element name="Priority" msprop:Generator_UserTableName="Priority" msprop:Generator_RowEvArgName="PriorityRowChangeEvent" msprop:Generator_TableVarName="tablePriority" msprop:Generator_TablePropName="Priority" msprop:Generator_RowDeletingName="PriorityRowDeleting" msprop:Generator_RowChangingName="PriorityRowChanging" msprop:Generator_RowDeletedName="PriorityRowDeleted" msprop:Generator_RowEvHandlerName="PriorityRowChangeEventHandler" msprop:Generator_TableClassName="PriorityDataTable" msprop:Generator_RowChangedName="PriorityRowChanged" msprop:Generator_RowClassName="PriorityRow" minOccurs="0" maxOccurs="unbounded">
                 <xs:annotation>
                   <xs:appinfo>
-                    <msdata:Relationship name="TaskList_Priority" msdata:parent="TaskList" msdata:child="Priority" msdata:parentkey="id" msdata:childkey="TaskListID" msprop:Generator_UserRelationName="TaskList_Priority" msprop:Generator_RelationVarName="relationTaskList_Priority" msprop:Generator_UserChildTable="Priority" msprop:Generator_UserParentTable="TaskList" msprop:Generator_ParentPropName="TaskListRow" msprop:Generator_ChildPropName="GetPriorityRows" />
+                    <msdata:Relationship name="TaskList_Priority" msdata:parent="TaskList" msdata:child="Priority" msdata:parentkey="id" msdata:childkey="TaskListID" msprop:Generator_UserChildTable="Priority" msprop:Generator_ChildPropName="GetPriorityRows" msprop:Generator_UserRelationName="TaskList_Priority" msprop:Generator_RelationVarName="relationTaskList_Priority" msprop:Generator_UserParentTable="TaskList" msprop:Generator_ParentPropName="TaskListRow" />
                   </xs:appinfo>
                 </xs:annotation>
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="TaskListID" msprop:Generator_UserColumnName="TaskListID" msprop:Generator_ColumnPropNameInRow="TaskListID" msprop:Generator_ColumnVarNameInTable="columnTaskListID" msprop:Generator_ColumnPropNameInTable="TaskListIDColumn" type="xs:string" minOccurs="0" />
+                    <xs:element name="TaskListID" msprop:Generator_ColumnVarNameInTable="columnTaskListID" msprop:Generator_ColumnPropNameInRow="TaskListID" msprop:Generator_ColumnPropNameInTable="TaskListIDColumn" msprop:Generator_UserColumnName="TaskListID" type="xs:string" minOccurs="0" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
-              <xs:element name="Status" msprop:Generator_UserTableName="Status" msprop:Generator_RowDeletedName="StatusRowDeleted" msprop:Generator_RowChangedName="StatusRowChanged" msprop:Generator_RowClassName="StatusRow" msprop:Generator_RowChangingName="StatusRowChanging" msprop:Generator_RowEvArgName="StatusRowChangeEvent" msprop:Generator_RowEvHandlerName="StatusRowChangeEventHandler" msprop:Generator_TableClassName="StatusDataTable" msprop:Generator_TableVarName="tableStatus" msprop:Generator_RowDeletingName="StatusRowDeleting" msprop:Generator_TablePropName="Status" minOccurs="0" maxOccurs="unbounded">
+              <xs:element name="Status" msprop:Generator_UserTableName="Status" msprop:Generator_RowEvArgName="StatusRowChangeEvent" msprop:Generator_TableVarName="tableStatus" msprop:Generator_TablePropName="Status" msprop:Generator_RowDeletingName="StatusRowDeleting" msprop:Generator_RowChangingName="StatusRowChanging" msprop:Generator_RowDeletedName="StatusRowDeleted" msprop:Generator_RowEvHandlerName="StatusRowChangeEventHandler" msprop:Generator_TableClassName="StatusDataTable" msprop:Generator_RowChangedName="StatusRowChanged" msprop:Generator_RowClassName="StatusRow" minOccurs="0" maxOccurs="unbounded">
                 <xs:annotation>
                   <xs:appinfo>
-                    <msdata:Relationship name="TaskList_Status" msdata:parent="TaskList" msdata:child="Status" msdata:parentkey="id" msdata:childkey="TaskListID" msprop:Generator_UserRelationName="TaskList_Status" msprop:Generator_RelationVarName="relationTaskList_Status" msprop:Generator_UserChildTable="Status" msprop:Generator_UserParentTable="TaskList" msprop:Generator_ParentPropName="TaskListRow" msprop:Generator_ChildPropName="GetStatusRows" />
+                    <msdata:Relationship name="TaskList_Status" msdata:parent="TaskList" msdata:child="Status" msdata:parentkey="id" msdata:childkey="TaskListID" msprop:Generator_UserChildTable="Status" msprop:Generator_ChildPropName="GetStatusRows" msprop:Generator_UserRelationName="TaskList_Status" msprop:Generator_RelationVarName="relationTaskList_Status" msprop:Generator_UserParentTable="TaskList" msprop:Generator_ParentPropName="TaskListRow" />
                   </xs:appinfo>
                 </xs:annotation>
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="TaskListID" msprop:Generator_UserColumnName="TaskListID" msprop:Generator_ColumnPropNameInRow="TaskListID" msprop:Generator_ColumnVarNameInTable="columnTaskListID" msprop:Generator_ColumnPropNameInTable="TaskListIDColumn" type="xs:string" minOccurs="0" />
+                    <xs:element name="TaskListID" msprop:Generator_ColumnVarNameInTable="columnTaskListID" msprop:Generator_ColumnPropNameInRow="TaskListID" msprop:Generator_ColumnPropNameInTable="TaskListIDColumn" msprop:Generator_UserColumnName="TaskListID" type="xs:string" minOccurs="0" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="Workload" msprop:Generator_UserTableName="Workload" msprop:Generator_RowDeletedName="WorkloadRowDeleted" msprop:Generator_TableClassName="WorkloadDataTable" msprop:Generator_RowChangedName="WorkloadRowChanged" msprop:Generator_RowClassName="WorkloadRow" msprop:Generator_RowChangingName="WorkloadRowChanging" msprop:Generator_RowEvArgName="WorkloadRowChangeEvent" msprop:Generator_RowEvHandlerName="WorkloadRowChangeEventHandler" msprop:Generator_TablePropName="Workload" msprop:Generator_TableVarName="tableWorkload" msprop:Generator_RowDeletingName="WorkloadRowDeleting">
+        <xs:element name="Workload" msprop:Generator_TableClassName="WorkloadDataTable" msprop:Generator_RowEvArgName="WorkloadRowChangeEvent" msprop:Generator_TablePropName="Workload" msprop:Generator_TableVarName="tableWorkload" msprop:Generator_RowEvHandlerName="WorkloadRowChangeEventHandler" msprop:Generator_RowDeletingName="WorkloadRowDeleting" msprop:Generator_RowChangingName="WorkloadRowChanging" msprop:Generator_RowDeletedName="WorkloadRowDeleted" msprop:Generator_UserTableName="Workload" msprop:Generator_RowChangedName="WorkloadRowChanged" msprop:Generator_RowClassName="WorkloadRow">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="TaskListID" msprop:Generator_UserColumnName="TaskListID" msprop:Generator_ColumnPropNameInRow="TaskListID" msprop:Generator_ColumnVarNameInTable="columnTaskListID" msprop:Generator_ColumnPropNameInTable="TaskListIDColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TaskListID" msprop:Generator_ColumnVarNameInTable="columnTaskListID" msprop:Generator_ColumnPropNameInRow="TaskListID" msprop:Generator_ColumnPropNameInTable="TaskListIDColumn" msprop:Generator_UserColumnName="TaskListID" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Sites" msprop:Generator_TableClassName="SitesDataTable" msprop:Generator_TableVarName="tableSites" msprop:Generator_TablePropName="Sites" msprop:Generator_RowDeletingName="SitesRowDeleting" msprop:Generator_RowChangingName="SitesRowChanging" msprop:Generator_RowEvHandlerName="SitesRowChangeEventHandler" msprop:Generator_RowDeletedName="SitesRowDeleted" msprop:Generator_UserTableName="Sites" msprop:Generator_RowChangedName="SitesRowChanged" msprop:Generator_RowEvArgName="SitesRowChangeEvent" msprop:Generator_RowClassName="SitesRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TaskListID" msprop:Generator_ColumnVarNameInTable="columnTaskListID" msprop:Generator_ColumnPropNameInRow="TaskListID" msprop:Generator_ColumnPropNameInTable="TaskListIDColumn" msprop:Generator_UserColumnName="TaskListID" type="xs:string" minOccurs="0" />
+              <xs:element name="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnPropNameInTable="NameColumn" msprop:Generator_UserColumnName="Name" type="xs:string" minOccurs="0" />
+              <xs:element name="Url" msprop:Generator_ColumnVarNameInTable="columnUrl" msprop:Generator_ColumnPropNameInRow="Url" msprop:Generator_ColumnPropNameInTable="UrlColumn" msprop:Generator_UserColumnName="Url" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -63,7 +69,8 @@
   </xs:element>
   <xs:annotation>
     <xs:appinfo>
-      <msdata:Relationship name="TaskList_Workload" msdata:parent="TaskList" msdata:child="Workload" msdata:parentkey="id" msdata:childkey="TaskListID" msprop:Generator_UserRelationName="TaskList_Workload" msprop:Generator_RelationVarName="relationTaskList_Workload" msprop:Generator_UserChildTable="Workload" msprop:Generator_UserParentTable="TaskList" msprop:Generator_ParentPropName="TaskListRow" msprop:Generator_ChildPropName="GetWorkloadRows" />
+      <msdata:Relationship name="TaskList_Workload" msdata:parent="TaskList" msdata:child="Workload" msdata:parentkey="id" msdata:childkey="TaskListID" msprop:Generator_UserChildTable="Workload" msprop:Generator_ChildPropName="GetWorkloadRows" msprop:Generator_UserRelationName="TaskList_Workload" msprop:Generator_RelationVarName="relationTaskList_Workload" msprop:Generator_UserParentTable="TaskList" msprop:Generator_ParentPropName="TaskListRow" />
+      <msdata:Relationship name="TaskList_Sites" msdata:parent="TaskList" msdata:child="Sites" msdata:parentkey="id" msdata:childkey="TaskListID" msprop:Generator_UserChildTable="Sites" msprop:Generator_ChildPropName="GetSitesRows" msprop:Generator_UserRelationName="TaskList_Sites" msprop:Generator_ParentPropName="TaskListRow" msprop:Generator_RelationVarName="relationTaskList_Sites" msprop:Generator_UserParentTable="TaskList" />
     </xs:appinfo>
   </xs:annotation>
 </xs:schema>

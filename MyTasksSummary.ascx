@@ -1,6 +1,9 @@
 <%@ Control Language="c#" Inherits="BenefitTechnologyResources.GeneralTaskList.MyTasksSummary" Codebehind="MyTasksSummary.ascx.cs" AutoEventWireup="True" %>
 <%@ Register Src="TaskFilter.ascx" TagName="TaskFilter" TagPrefix="uc1" %>
 <%@ Import Namespace="BenefitTechnologyResources.GeneralTaskList.WebService" %>
+<style>
+	a.siteLink, a.siteLink:hover, a.siteLink:visited { color: Gray; }
+</style>
 <asp:GridView ID="summaryGrid" runat="server" AutoGenerateColumns="False"
     CssClass="tasks" OnRowCommand="summaryGrid_RowCommand" DataKeyNames="id" AllowPaging="True" OnPreRender="summaryGrid_PreRender">
     <HeaderStyle Wrap="False" CssClass="taskHeader"></HeaderStyle>
@@ -12,8 +15,10 @@
             <ItemStyle CssClass="taskSummary" />
             <ItemTemplate>
                 <asp:Label ID="Label1" runat="server" Text='<%# Eval( "Name" ) %>' Visible='<%# long.Parse( Eval( "ID" ) as string ) < 0 %>' />
-				<div runat="server" style="float:right;" visible='<%# long.Parse( Eval( "ID" ) as string )>= 0 && !string.IsNullOrEmpty( Eval( "Url" ) as string ) %>'>
-					<a runat="server" href='<%# "https://" + Eval( "Url" ) %>' target="_blank" style="font-style:italic;">Browse</a>
+				<div runat="server" style="float: right;">
+					<asp:ListView runat="server" DataSource='<%# DataBinder.Eval( Container.DataItem, "TaskList_Sites" ) %>'>
+						<ItemTemplate><div style="text-align: right;"><a id="A1" runat="server" class="siteLink" href='<%# "https://" + Eval( "Url" ) %>' target="_blank"><%# Eval( "Name" ) %></a></div></ItemTemplate>
+					</asp:ListView>
 				</div>
                 <asp:LinkButton runat="server" Text='<%# Eval( "Name" ) %>' Visible='<%# long.Parse( Eval( "ID" ) as string ) >= 0 %>'
                     CommandName="Select" CommandArgument='<%# Eval( "ID" ) %>' />

@@ -22,13 +22,13 @@ namespace BenefitTechnologyResources.GeneralTaskList {
         protected global::System.Web.UI.WebControls.LinkButton LinkButton1;
         
         /// <summary>
-        /// taskListSiteLink control.
+        /// taskListSiteLinks control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl taskListSiteLink;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl taskListSiteLinks;
         
         /// <summary>
         /// taskListName control.

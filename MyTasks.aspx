@@ -14,10 +14,8 @@
                 </span>
             </td>
             <td align="right">
-				<div>
-					<span runat="server" id="taskListSiteLink" />
-					<span runat="server" id="taskListName" class="pageTitle" />
-				</div>
+				<div runat="server" id="taskListSiteLinks" />
+				<div runat="server" id="taskListName" class="pageTitle"/>
                 <span class="brace">(</span><b>Status:</b> Open / In Progress <b>Owner:</b> All
                 <b>Assigned:</b>
                 <asp:dropdownlist runat="server" id="assigned" visible='<%# CurrentUser.IsManager %>'

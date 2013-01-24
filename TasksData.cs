@@ -152,7 +152,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 				command.Parameters.Add( "assignedUserID", assignedUserID );
 
 				TableMappingsDictionary mappings = new TableMappingsDictionary(
-					"TaskList", "Status", "Priority", "Workload" );
+					"TaskList", "Status", "Priority", "Workload", "Sites" );
 
 				SummaryData data = new SummaryData();
 

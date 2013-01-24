@@ -1,6 +1,7 @@
 using System;
 using System.Data;
 using System.Drawing;
+using System.Linq;
 using System.Web;
 using System.Web.Caching;
 using System.Web.UI.WebControls;
@@ -514,8 +515,10 @@ namespace BenefitTechnologyResources.GeneralTaskList
 
 			if ( TaskListID >= 0 )
 			{
-				DataRow list = CriteriaData.GetTaskListNames( (string)Session[ "UserToken" ] ).Rows.Find( TaskListID );
-				billingInfoWarning.Visible = ( (int)list[ "RequiresBillingInfo" ] != 0 ) && CurrentUser.IsAdministrator;
+				var namesData = CriteriaData.GetTaskListNames( (string)Session[ "UserToken" ], null, TaskListID );
+				var list = namesData.Tables[ "TaskList" ].Rows.Cast<DataRow>().FirstOrDefault();
+
+				billingInfoWarning.Visible = ( list != null && (int)list[ "RequiresBillingInfo" ] != 0 ) && CurrentUser.IsAdministrator;
 				billingInfoLink.NavigateUrl = "ManageTaskList.aspx?tl=" + TaskListID.ToString();
 			}
 		}

@@ -84,10 +84,10 @@ namespace BenefitTechnologyResources.GeneralTaskList
 		}
 
 		/// <summary>
-		/// Get task list name
+		/// Get task list site links
 		/// </summary>
 		/// <param name="container">Container</param>
-		/// <returns>Task list name</returns>
+		/// <returns>Task list site links</returns>
 		protected BenefitTechnologyResources.GeneralTaskList.TaskListData.TaskListSitesRow[] TaskListSiteLinks( object container )
 		{
 			var item = GetItem( container );

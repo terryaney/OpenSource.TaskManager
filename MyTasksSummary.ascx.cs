@@ -5,6 +5,8 @@ using System.Web;
 using System.Web.UI.WebControls;
 using System.Web.UI.HtmlControls;
 using BenefitTechnologyResources.GeneralTaskList.WebService;
+using System.Web.UI;
+using System.Linq;
 
 /// <summary>
 ///		Summary description for TaskListSummary.
@@ -105,5 +107,35 @@ namespace BenefitTechnologyResources.GeneralTaskList
 			get { return (long?)ViewState[ "SelectedStatus" ]; }
 			set { ViewState[ "SelectedStatus" ] = value; }
 		}
-    }
+
+		/// <summary>
+		/// Get task list name
+		/// </summary>
+		/// <param name="container">Container</param>
+		/// <returns>Task list name</returns>
+		protected BenefitTechnologyResources.GeneralTaskList.TaskListData.TaskListSitesRow[] TaskListSiteLinks( object container )
+		{
+			var item = GetItem( container );
+
+			return null;
+/*			var siteRows = item.GetTaskListItemSitesRows().Select( sr => sr.TaskListSitesRow ).ToArray();
+
+			// Legacy
+			if ( siteRows.Length < 1 ) siteRows = new[] { item.TaskListNamesRow.TaskListSitesRow };
+
+			return siteRows;*/
+		}
+
+		/// <summary>
+		/// Get task list item
+		/// </summary>
+		/// <param name="container">Container</param>
+		/// <returns>Task list item</returns>
+		private TaskListData.TaskListItemsRow GetItem( object container )
+		{
+//			DataRowView rowView = (DataRowView)DataBinder.Eval( container, "DataItem" );
+//			return ( rowView != null ) ? (TaskListData.TaskListItemsRow)rowView.Row : null;
+			return null;
+		}
+	}
 }

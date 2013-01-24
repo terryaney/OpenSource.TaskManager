@@ -49,24 +49,20 @@ namespace BenefitTechnologyResources.GeneralTaskList
 		/// Get task list names
 		/// </summary>
 		/// <param name="userToken">User token</param>
-		public static DataTable GetTaskListNames( string userToken )
-		{
-			return GetTaskListNames( userToken, null );
-		}
-
-		/// <summary>
-		/// Get task list names
-		/// </summary>
-		/// <param name="userToken">User token</param>
-		public static DataTable GetTaskListNames( string userToken, long? userID )
+		public static DataSet GetTaskListNames( string userToken, long? userID, long? taskListID = null )
 		{
 			using ( Command command = CreateCommand( "TaskList_GetTaskListList", userToken, true ) )
 			{
-				command.Parameters.Add( "userID", userID );
+				command.Parameters.Add( "UserID", userID );
+				command.Parameters.Add( "TaskListID", taskListID );
 
-				DataTable data = new DataTable();
+				TableMappingsDictionary mappings = new TableMappingsDictionary(
+					"TaskList", "Sites" );
 
-				using ( IDataProvider provider = GetProvider() ) provider.Fill( data, command );
+				var data = new DataSet();
+				data.EnforceConstraints = false;
+
+				using ( IDataProvider provider = GetProvider() ) provider.Fill( data, command, mappings );
 
 				return data;
 			}

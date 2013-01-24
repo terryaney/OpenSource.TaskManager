@@ -2,6 +2,7 @@ using System;
 using System.Data;
 using System.Configuration;
 using System.Collections;
+using System.Linq;
 using System.Web;
 using System.Web.Security;
 using System.Web.UI;
@@ -81,17 +82,31 @@ namespace BenefitTechnologyResources.GeneralTaskList
 
 		private void SetHeading( long? taskListID )
 		{
-			var nameInfo = ( taskListID.HasValue )
-				? CriteriaData.GetTaskListNames( (string)Session[ "UserToken" ] ).Rows.Find( taskListID )
-				: null;
+			if ( taskListID.HasValue )
+			{
+				var nameData = CriteriaData.GetTaskListNames( (string)Session[ "UserToken" ], null, taskListID );
+				var nameInfo = nameData.Tables[ "TaskList" ].Rows.Cast<DataRow>().FirstOrDefault();
 
-			taskListName.InnerText = ( nameInfo != null )
-				? nameInfo[ "TaskListName" ].ToString()
-				: "";
+				if ( nameInfo != null )
+				{
+					taskListName.InnerText = nameInfo[ "TaskListName" ].ToString();
 
-			taskListSiteLink.InnerHtml = ( nameInfo != null && !string.IsNullOrEmpty( nameInfo[ "Url" ] as string ) )
-				? string.Format( "(<a href=\"https://{0}\" onclick=\"window.open('https://{0}','_blank'); return false;\">Browse</a>)", nameInfo[ "Url" ] )
-				: null;
+					var sites = nameData.Tables[ "Sites" ];
+
+					if ( sites != null )
+					{
+						taskListSiteLinks.InnerHtml = string.Concat(
+							sites.Rows.Cast<DataRow>().Select( r => string.Format(
+								"<div><a href=\"https://{0}\" onclick=\"window.open('https://{0}','_blank'); return false;\">{1}</a></div>",
+								r[ "Url" ], r[ "Name" ] ) ) );
+					}
+				}
+			}
+			else
+			{
+				taskListName.InnerText = null;
+				taskListSiteLinks.InnerText = null;
+			}
 		}
 
 		/// <summary>
