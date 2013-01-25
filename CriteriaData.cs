@@ -49,7 +49,25 @@ namespace BenefitTechnologyResources.GeneralTaskList
 		/// Get task list names
 		/// </summary>
 		/// <param name="userToken">User token</param>
-		public static DataSet GetTaskListNames( string userToken, long? userID, long? taskListID = null )
+		public static DataSet GetTaskListNames( string userToken )
+		{
+			return GetTaskListNames( userToken, null, null );
+		}
+
+		/// <summary>
+		/// Get task list names
+		/// </summary>
+		/// <param name="userToken">User token</param>
+		public static DataSet GetTaskListNames( string userToken, long? userID )
+		{
+			return GetTaskListNames( userToken, userID, null );
+		}
+
+		/// <summary>
+		/// Get task list names
+		/// </summary>
+		/// <param name="userToken">User token</param>
+		public static DataSet GetTaskListNames( string userToken, long? userID, long? taskListID )
 		{
 			using ( Command command = CreateCommand( "TaskList_GetTaskListList", userToken, true ) )
 			{
