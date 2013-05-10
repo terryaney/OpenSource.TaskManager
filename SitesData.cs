@@ -71,7 +71,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 
 			dc.TaskListSiteAssignments.InsertAllOnSubmit( inserts );
 
-			dc.TaskListNames.FirstOrDefault( n => n.ID == taskListID ).Site = sites.OrderBy( s => s ).FirstOrDefault();
+			dc.TaskListNames.FirstOrDefault( n => n.ID == taskListID ).Site = sites.OrderBy( s => (long?)s ).FirstOrDefault();
 
 			dc.SubmitChanges();
 		}

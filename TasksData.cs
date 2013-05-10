@@ -155,6 +155,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 					"TaskList", "Status", "Priority", "Workload", "Sites" );
 
 				SummaryData data = new SummaryData();
+				data.EnforceConstraints = false;
 
 				using ( IDataProvider provider = GetProvider() ) provider.Fill( data, command, mappings );
 

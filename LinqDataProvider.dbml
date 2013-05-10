@@ -84,7 +84,7 @@
       <Column Name="SvcDeliverable" Type="System.String" DbType="Text" CanBeNull="true" UpdateCheck="Never" />
       <Column Name="RestrictedStatus" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="DefaultCategory" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="Site" Type="System.Int64" CanBeNull="false" />
+      <Column Name="Site" Type="System.Int64" CanBeNull="true" />
       <Association Name="TaskListName_TaskListItem" Member="TaskListItems" ThisKey="ID" OtherKey="TaskListID" Type="TaskListItem" />
       <Association Name="TaskListName_TaskListSiteAssignment" Member="TaskListSiteAssignments" ThisKey="ID" OtherKey="TaskListID" Type="TaskListSiteAssignment" />
     </Type>
