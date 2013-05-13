@@ -273,7 +273,11 @@ namespace BenefitTechnologyResources.GeneralTaskList
                 cboTaskList.DataBind();
                 Cache.Remove( "filterCriteria" );
                 cboTaskList.SelectedIndex = -1;
-				cboTaskList.Items.FindByText(txtRenameTaskList.Text).Selected = true;
+
+				var list = cboTaskList.Items.FindByText( txtRenameTaskList.Text );
+
+				if ( list != null ) list.Selected = true;
+
 				lnkTaskListProperties_Click(this, new EventArgs());
 			}
 		}
@@ -291,7 +295,11 @@ namespace BenefitTechnologyResources.GeneralTaskList
                 cboTaskList.DataBind();
                 Cache.Remove( "filterCriteria" );
 //				LoadTaskListDropDown();
-				cboTaskList.Items.FindByText(txtCreateTaskList.Text).Selected = true;
+
+				var list = cboTaskList.Items.FindByText( txtCreateTaskList.Text );
+
+				if ( list != null ) list.Selected = true;
+
 				lnkTaskListProperties_Click(this, new EventArgs());
 			}
 		}
