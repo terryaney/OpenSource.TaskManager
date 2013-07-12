@@ -279,7 +279,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 				foreach ( ListItem categoryItem in locked ) cboTaskCategory.Items.Remove( categoryItem );
 			}
 
-			string specSheetText = this.GetGlobalResourceObject( "Resource", "specSheetBody" ) as string;
+//			string specSheetText = this.GetGlobalResourceObject( "Resource", "specSheetBody" ) as string;
 			ListItem checkedInItem = cboTaskAssignedTo.Items.FindByText( "Checked In" );
 			int specSheetUser = ( checkedInItem != null ) ? int.Parse( checkedInItem.Value ) : -1;
 
@@ -291,7 +291,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 				+ "}} else e.value = 4; }}"
 				+ "}}</script>",
 				txtTaskBody.ClientID,
-				specSheetText.Replace( "'", "\\'" ).Replace( "\n", "\\n" ).Replace( "\r", "" ),
+				"{BTRFileManagementInstructions}", //  specSheetText.Replace( "'", "\\'" ).Replace( "\n", "\\n" ).Replace( "\r", "" ),
 				cboTaskPriority.ClientID,
 				cboTaskAssignedTo.ClientID,
 				specSheetUser ) );

@@ -18,6 +18,7 @@ using System.Xml;
 using System.Xml.Xsl;
 using System.Xml.Serialization;
 using System.Xml.XPath;
+using System.Web.Compilation;
 
 namespace BenefitTechnologyResources.GeneralTaskList.WebService
 {
@@ -195,6 +196,7 @@ namespace BenefitTechnologyResources.GeneralTaskList.WebService
 		private static Regex changeStamp;
 		private static Regex oldAttachment;
 		private static Regex attachment;
+		private static Regex btrInstructions;
 
 		static TaskList()
 		{
@@ -205,6 +207,8 @@ namespace BenefitTechnologyResources.GeneralTaskList.WebService
 			changeStamp = new Regex( @"^\[(?<time>\d+/\d+/\d+ \d+:\d+)(?::\d+) (?<change>.*)\]$",
 				RegexOptions.Compiled );
 			oldAttachment = new Regex( @"^(Added|Deleted) attachment: .*(.*)$",
+				RegexOptions.Compiled );
+			btrInstructions = new Regex( @"^{(?<name>BTR.*Instructions)}$",
 				RegexOptions.Compiled );
 		}
 
@@ -2189,6 +2193,17 @@ namespace BenefitTechnologyResources.GeneralTaskList.WebService
 			{
 				return string.Format( "<span class='changestamp'>- {0}</span>",
 					match.Value );
+			}
+
+			match = btrInstructions.Match( text );
+
+			if ( match.Length > 0 )
+			{
+				try
+				{
+					return HttpContext.GetGlobalResourceObject( "Resource", match.Groups[ "name" ].Value ) as string;
+				}
+				catch { }
 			}
 
 			string ellipses = ( text.Length > maxChars ? "<span class='ellipsis'>...</span>" : "" );
