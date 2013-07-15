@@ -2201,7 +2201,10 @@ namespace BenefitTechnologyResources.GeneralTaskList.WebService
 			{
 				try
 				{
-					return HttpContext.GetGlobalResourceObject( "Resource", match.Groups[ "name" ].Value ) as string;
+					var content = HttpContext.GetGlobalResourceObject( "Resource", match.Groups[ "name" ].Value ) as string;
+
+					if ( content.Length <= maxChars ) return content;
+					else text = "";
 				}
 				catch { }
 			}
