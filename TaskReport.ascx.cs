@@ -10,7 +10,6 @@ using System.Web.UI.WebControls;
 using System.Web.UI.WebControls.WebParts;
 using System.Web.UI.HtmlControls;
 using BenefitTechnologyResources.GeneralTaskList;
-using ICSharpCode.SharpZipLib.Zip;
 using BenefitTechnologyResources.GeneralTaskList.WebService;
 
 namespace BenefitTechnologyResources.GeneralTaskList

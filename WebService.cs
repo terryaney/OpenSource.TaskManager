@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.ComponentModel;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
@@ -11,14 +10,8 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Web;
-using System.Web.Mail;
-using System.Web.Services;
-using System.Reflection;
 using System.Xml;
 using System.Xml.Xsl;
-using System.Xml.Serialization;
-using System.Xml.XPath;
-using System.Web.Compilation;
 
 namespace BenefitTechnologyResources.GeneralTaskList.WebService
 {
@@ -1443,40 +1436,6 @@ namespace BenefitTechnologyResources.GeneralTaskList.WebService
 		}
 
 		/// <summary>
-		/// Send mail
-		/// </summary>
-		/// <param name="subject">Subject</param>
-		/// <param name="body">Body</param>
-		public static void SendMail( string from, string to, string subject, string body )
-		{
-			string server = ConfigurationSettings.AppSettings[ "smtpServer" ];
-			string userName = ConfigurationSettings.AppSettings[ "smtpUser" ];
-			string password = ConfigurationSettings.AppSettings[ "smtpPassword" ];
-
-			MailMessage message = new MailMessage();
-			message.From = from;
-			message.To = to;
-			message.BodyFormat = ( body.Length > 0 && body[ 0 ] == '<' ) ? MailFormat.Html : MailFormat.Text;
-			message.Subject = subject;
-			message.Body = body;
-
-			message.Fields.Add( "http://schemas.microsoft.com/cdo/configuration/smtpauthenticate", "1" );
-			message.Fields.Add( "http://schemas.microsoft.com/cdo/configuration/sendusername", userName );
-			message.Fields.Add( "http://schemas.microsoft.com/cdo/configuration/sendpassword", password );
-
-			SmtpMail.SmtpServer = server;
-
-			try
-			{
-				SmtpMail.Send( message );
-			}
-			catch ( Exception ex )
-			{
-				Trace.WriteLine( "TaskManager SmtpMail failure: " + ex.Message );
-			}
-		}
-
-		/// <summary>
 		/// Get notification settings for task list
 		/// </summary>
 		public void GetNotifications( DataSet data, UserInformation CurrentUser, long TaskListID )
@@ -1726,9 +1685,9 @@ namespace BenefitTechnologyResources.GeneralTaskList.WebService
 
 //				string bodyHTML = string.Format( EscapeSquiggle( AddLineBreaks( FormatTaskText( ti.Body, 1000, 5 ) ) ), listName );
 
-				SendMail(
-					string.Format( "\"{0}\" <{1}>", CurrentUser.DisplayName, CurrentUser.Email ),
+				BTR.Core.Utility.EmailHelper.SendEmail(
 					ConfigurationSettings.AppSettings[ "altEmail" ] ?? "cjcavanagh@benefittech.com; philip.parker@buckconsultants.com",
+                    string.Format( "\"{0}\" <{1}>", CurrentUser.DisplayName, CurrentUser.Email ),
 					subject,
 					body );
 			}
@@ -1897,9 +1856,9 @@ namespace BenefitTechnologyResources.GeneralTaskList.WebService
 								? ""
 								: "<hr/><h3>Task Detail</h3><p>" + detail + "</p>";
 
-							SendMail(
-								"\"BTR Task Manager\" <taskmanager@benefittech.com>",
+							BTR.Core.Utility.EmailHelper.SendEmail(
 								recipient,
+                                "\"BTR Task Manager\" <taskmanager@benefittech.com>",
 								subject,
 								Regex.Replace( body, "<detail>.*</detail>", detailHTML, RegexOptions.Singleline ) );
 						}
