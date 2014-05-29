@@ -7,11 +7,12 @@
     <table border="0" cellpadding="0" cellspacing="0" width="100%">
         <tr>
             <td class="buttonPanel">
-                <span id="printSpan" class="row printButton" style='<%="display:" + ( PrintUrl == null ? "none" : "inline" ) %>'>
-                    <a href='<%=PrintUrl %>' class="printButton" target="_blank" title="Printer friendly version" />
-                </span><span class="row refreshButton">
-                    <asp:linkbutton id="LinkButton1" runat="server" tooltip="Refresh" onclick="refresh_Click" />
-                </span>
+				<span id="printSpan" class="row printButton" runat="server" visible="<%# PrintUrl != null %>">
+					<asp:HyperLink ID="printButton" runat="server" NavigateUrl="<%# PrintUrl %>" ToolTip="Printer friendly version" Target="_blank" CssClass="printButton" />
+				</span>
+				<span class="row refreshButton">
+					<asp:LinkButton ID="LinkButton1" runat="server" ToolTip="Refresh" OnClick="refresh_Click" />
+				</span>
             </td>
             <td align="right">
 				<div runat="server" id="taskListSiteLinks" />
