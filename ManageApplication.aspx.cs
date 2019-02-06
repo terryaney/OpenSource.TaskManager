@@ -29,7 +29,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 
 		protected void Page_Load(object sender, System.EventArgs e)
 		{
-			this.ConnectionString = System.Configuration.ConfigurationSettings.AppSettings["ConnectionString"].ToString();
+			this.ConnectionString = BTR.Core.Utility.DataSource.TaskManager;
 			
 			if (ViewState["CategoryEditMode"] != null)
 				this.CategoryEditMode = (EditMode)ViewState["CategoryEditMode"];
@@ -108,7 +108,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 
 		private void LoadStatusTypes()
 		{
-			using ( SqlConnection cn = new SqlConnection(System.Configuration.ConfigurationSettings.AppSettings["ConnectionString"].ToString()) )
+			using ( SqlConnection cn = new SqlConnection(BTR.Core.Utility.DataSource.TaskManager) )
 			{
 				SqlDataReader dr = tl.GetStatusList(cn, this.CurrentUser);
 
@@ -124,7 +124,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 		}
 		private void LoadCategories()
 		{
-			using ( SqlConnection cn = new SqlConnection(System.Configuration.ConfigurationSettings.AppSettings["ConnectionString"].ToString()) )
+			using ( SqlConnection cn = new SqlConnection(BTR.Core.Utility.DataSource.TaskManager) )
 			{
 				SqlDataReader dr = tl.GetCategoryList(cn, this.CurrentUser);
 

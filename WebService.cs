@@ -207,8 +207,8 @@ namespace BenefitTechnologyResources.GeneralTaskList.WebService
 
 		public TaskList()
 		{
-			this.ConnectionString = System.Configuration.ConfigurationSettings.AppSettings[ "ConnectionString" ]; // ;
-		}
+            this.ConnectionString = BTR.Core.Utility.DataSource.TaskManager;
+        }
 
 		/// <summary>
 		/// Returns a password hash code
@@ -1915,7 +1915,7 @@ namespace BenefitTechnologyResources.GeneralTaskList.WebService
 
 				users.Rows.Add( new object[] { -1, "" } );
 
-				using ( SqlConnection cn = new SqlConnection( System.Configuration.ConfigurationSettings.AppSettings[ "ConnectionString" ].ToString() ) )
+				using ( SqlConnection cn = new SqlConnection( BTR.Core.Utility.DataSource.TaskManager ) )
 				{
 					SqlDataReader dr = new TaskList().GetUsersAssignedToTaskList( cn, CurrentUser, TaskListID, true );
 					while ( dr.Read() )
@@ -1974,7 +1974,7 @@ namespace BenefitTechnologyResources.GeneralTaskList.WebService
 				lists.Columns.Add( "Name" );
 				lists.Columns.Add( "Assigned", typeof( bool ) );
 
-				using ( SqlConnection cn = new SqlConnection( System.Configuration.ConfigurationSettings.AppSettings[ "ConnectionString" ].ToString() ) )
+				using ( SqlConnection cn = new SqlConnection( BTR.Core.Utility.DataSource.TaskManager ) )
 				{
 					SqlDataReader dr = new TaskList().GetTaskListList( cn, CurrentUser, UserID );
 

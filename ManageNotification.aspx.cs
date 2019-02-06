@@ -25,7 +25,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 
 		protected void Page_Load(object sender, System.EventArgs e)
 		{
-			this.ConnectionString = ConfigurationSettings.AppSettings["ConnectionString"].ToString();
+			this.ConnectionString = BTR.Core.Utility.DataSource.TaskManager;
       
 			if (!Page.IsPostBack)
 				LoadNotificationEmail();
@@ -34,7 +34,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 
 		private void LoadNotificationEmail()
 		{
-			using ( SqlConnection cn = new SqlConnection(System.Configuration.ConfigurationSettings.AppSettings["ConnectionString"].ToString()) )
+			using ( SqlConnection cn = new SqlConnection(BTR.Core.Utility.DataSource.TaskManager) )
 			{
 				SqlDataReader dr = tl.GetNotificationEmail( cn, CurrentUser );
 				if( dr.Read() )

@@ -57,7 +57,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 
 /*		private void LoadTaskListDropDown()
 		{
-			using ( SqlConnection cn = new SqlConnection(System.Configuration.ConfigurationSettings.AppSettings["ConnectionString"].ToString()) )
+			using ( SqlConnection cn = new SqlConnection(BTR.Core.Utility.DataSource.TaskManager) )
 			{
 				SqlDataReader dr = tl.GetTaskListList(cn, CurrentUser, null);
 
@@ -75,7 +75,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 /*			lstAssignedUsers.Items.Clear();
 			lstUnassignedUsers.Items.Clear();
 
-			using ( SqlConnection cn = new SqlConnection(System.Configuration.ConfigurationSettings.AppSettings["ConnectionString"].ToString()) )
+			using ( SqlConnection cn = new SqlConnection(BTR.Core.Utility.DataSource.TaskManager) )
 			{
 				SqlDataReader dr = tl.GetUsersAssignedToTaskList(cn, CurrentUser, TaskListID, false);
 				while (dr.Read())
@@ -100,7 +100,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 			// First get the task list name
 //			lblTaskListPropertiesName.Text = "Task List Properties - " + cboTaskList.SelectedItem.Text;
 
-			using ( SqlConnection cn = new SqlConnection(System.Configuration.ConfigurationSettings.AppSettings["ConnectionString"].ToString()) )
+			using ( SqlConnection cn = new SqlConnection(BTR.Core.Utility.DataSource.TaskManager) )
 			{
 				// Second get the assigned users for this task list.
 				SqlDataReader drUsers = tl.GetUsersAssignedToTaskList(cn, CurrentUser, TaskListID, false);

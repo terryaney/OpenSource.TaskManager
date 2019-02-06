@@ -88,7 +88,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 			table.Columns.Add( "Name" );
 			table.Columns.Add( "Notify", typeof( bool ) );
 
-			using ( SqlConnection cn = new SqlConnection(System.Configuration.ConfigurationSettings.AppSettings["ConnectionString"].ToString()) )
+			using ( SqlConnection cn = new SqlConnection(BTR.Core.Utility.DataSource.TaskManager) )
 			{
 				SqlDataReader dr = tl.GetUserTaskLists(cn, CurrentUser, CurrentUser.UserID);
 
@@ -149,7 +149,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 		}
 		private void LoadStatusTypes()
 		{
-			using ( SqlConnection cn = new SqlConnection(System.Configuration.ConfigurationSettings.AppSettings["ConnectionString"].ToString()) )
+			using ( SqlConnection cn = new SqlConnection(BTR.Core.Utility.DataSource.TaskManager) )
 			{
 				SqlDataReader dr = tl.GetUserSortOrderPreferences(cn, CurrentUser);
 //				lstDisplayFrom.Items.Clear();

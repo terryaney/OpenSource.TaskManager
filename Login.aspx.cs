@@ -36,7 +36,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 			// Retrieve the count of the task lists this user is assigned to.
 			// do not let them log in if they are not assigned to a task list
 			int TaskListCount = 0;
-			using ( SqlConnection cn = new SqlConnection( System.Configuration.ConfigurationSettings.AppSettings[ "ConnectionString" ].ToString() ) )
+			using ( SqlConnection cn = new SqlConnection( BTR.Core.Utility.DataSource.TaskManager ) )
 			{
 				System.Data.SqlClient.SqlDataReader dr = tl.GetUserTaskLists( cn, CurrentUser, CurrentUser.UserID );
 				while ( dr.Read() )

@@ -91,7 +91,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 		/// </summary>
 		private void LoadUserListDropDown()
 		{
-			using ( SqlConnection cn = new SqlConnection( System.Configuration.ConfigurationSettings.AppSettings[ "ConnectionString" ].ToString() ) )
+			using ( SqlConnection cn = new SqlConnection( BTR.Core.Utility.DataSource.TaskManager ) )
 			{
 				SqlDataReader dr = tl.GetUserList( cn, CurrentUser );
 
@@ -125,7 +125,7 @@ namespace BenefitTechnologyResources.GeneralTaskList
 
 			/*        DataTable lists = TaskList.GetUserTaskLists( CurrentUser, UserID );
 
-					using ( SqlConnection cn = new SqlConnection( System.Configuration.ConfigurationSettings.AppSettings[ "ConnectionString" ].ToString() ) )
+					using ( SqlConnection cn = new SqlConnection( BTR.Core.Utility.DataSource.TaskManager ) )
 					{
 						/*				// Second get the task lists this user is assignedto
 										SqlDataReader drTaskLists = tl.GetUserTaskLists(cn, CurrentUser, Convert.ToInt32(cboUserList.SelectedItem.Value));
