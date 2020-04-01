@@ -1702,12 +1702,13 @@ namespace BenefitTechnologyResources.GeneralTaskList.WebService
 		{
 			XmlDocument taskInfo = new XmlDocument();
 			XmlElement rootElement = AddElement( taskInfo, "Task" );
+            string siteurl = ConfigurationSettings.AppSettings["siteurl"] ?? "https://qabtr.lifeatworkportal.com/admin/tasks";
 
 			try
 			{
 				bool hasOld = ( oldItem != null );
 
-				rootElement.SetAttribute( "summaryUrl", "https://secure.benefittech.com/Tasks/Summary.aspx" );
+				rootElement.SetAttribute( "summaryUrl", siteurl + "/Summary.aspx" );
 				rootElement.SetAttribute( "id", ti.ID.ToString() );
 				rootElement.SetAttribute( "taskListUrl", TaskUrl( ti, true ) );
 				rootElement.SetAttribute( "taskListName", listName );
@@ -1809,8 +1810,9 @@ namespace BenefitTechnologyResources.GeneralTaskList.WebService
 		/// <returns>URL</returns>
 		private string TaskUrl( TaskListItem ti, bool listOnly )
 		{
-			return string.Format(
-				"https://secure.benefittech.com/Tasks/Default.aspx?tl={0}{1}",
+            string siteurl = ConfigurationSettings.AppSettings["siteurl"] ?? "https://qabtr.lifeatworkportal.com/admin/tasks";
+            return string.Format(
+				siteurl + "/Default.aspx?tl={0}{1}",
 				ti.TaskListID,
 				!listOnly ? "&tid=" + ti.ID.ToString() : "" );
 		}
